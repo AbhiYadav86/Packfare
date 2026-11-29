@@ -43,7 +43,7 @@ object LegOptions {
     /** Private cab, outstation one way: about ₹13 a km on plains and ₹17 in the hills, minimum ₹1,500, up to 4 people a car. */
     fun taxi(from: Destination, to: Destination, people: Int): LegOption? {
         if (listOf(from.lat, from.lon, to.lat, to.lon).any { it.isNaN() } || from.name == to.name) return null
-        if (from.island || to.island) return null
+        if (from.separatedByWater(to)) return null
         val straight = FareEstimator.haversineKm(from.lat, from.lon, to.lat, to.lon)
         val hills = from.hills || to.hills
         val roadKm = if (hills) max(straight * 1.35, straight + 40) else straight * 1.25

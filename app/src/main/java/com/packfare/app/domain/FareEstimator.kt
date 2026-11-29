@@ -162,7 +162,7 @@ object FareEstimator {
             result += RouteOption(TransportMode.FERRY, roadKm.toInt(), 120_000, 2.5, overnight = false)
             return result
         }
-        if (from.island || to.island) {
+        if (from.separatedByWater(to)) {
             // Mainland <-> islands: realistically only flights (ships run rarely and take days).
             flightOption(from, to, force = true)?.let { result += it }
             return result

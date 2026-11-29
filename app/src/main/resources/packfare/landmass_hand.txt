@@ -1,0 +1,1824 @@
+Manali|1
+Kasol|1
+Tirthan Valley|1
+McLeod Ganj|1
+Bir|1
+Dalhousie|1
+Shimla|1
+Kasauli|1
+Kaza (Spiti)|1
+Rishikesh|1
+Haridwar|1
+Dehradun|1
+Mussoorie|1
+Nainital|1
+Almora|1
+Jim Corbett|1
+Auli|1
+Leh|1
+Nubra Valley|1
+Srinagar|1
+Gulmarg|1
+Pahalgam|1
+Sonamarg|1
+Jammu|1
+Katra (Vaishno Devi)|1
+Amritsar|1
+Chandigarh|1
+Delhi|1
+Agra|1
+Vrindavan|1
+Lucknow|1
+Ayodhya|1
+Prayagraj|1
+Varanasi|1
+Jaipur|1
+Mandawa|1
+Ranthambore|1
+Bundi|1
+Pushkar|1
+Udaipur|1
+Chittorgarh|1
+Mount Abu|1
+Jodhpur|1
+Jaisalmer|1
+Bikaner|1
+Ahmedabad|1
+Vadodara|1
+Statue of Unity|1
+Surat|1
+Rajkot|1
+Dwarka|1
+Somnath|1
+Sasan Gir|1
+Diu|1
+Bhuj|1
+Rann of Kutch|1
+Mumbai|1
+Alibaug|1
+Pune|1
+Lonavala|1
+Mahabaleshwar|1
+Nashik|1
+Aurangabad (Ajanta & Ellora)|1
+Kolhapur|1
+Tarkarli (Malvan)|1
+Nagpur|1
+Gwalior|1
+Orchha|1
+Khajuraho|1
+Bhopal|1
+Indore|1
+Ujjain|1
+Mandu|1
+Pachmarhi|1
+Jabalpur|1
+Kanha|1
+Bandhavgarh|1
+Raipur|1
+Jagdalpur (Bastar)|1
+Goa (North)|1
+Goa (South)|1
+Gokarna|1
+Bengaluru|1
+Mysuru|1
+Coorg|1
+Chikmagalur|1
+Sakleshpur|1
+Mangaluru|1
+Udupi|1
+Murudeshwar|1
+Dandeli|1
+Hampi|1
+Badami|1
+Kochi|1
+Munnar|1
+Thekkady|1
+Alleppey|1
+Kumarakom|1
+Thiruvananthapuram|1
+Varkala|1
+Kovalam|1
+Kollam|1
+Kozhikode|1
+Wayanad|1
+Kannur|1
+Bekal|1
+Chennai|1
+Mahabalipuram|1
+Kanchipuram|1
+Pondicherry|1
+Tiruvannamalai|1
+Coimbatore|1
+Ooty|1
+Coonoor|1
+Valparai|1
+Yercaud|1
+Kodaikanal|1
+Tiruchirappalli|1
+Thanjavur|1
+Chettinad (Karaikudi)|1
+Madurai|1
+Rameswaram|1
+Kanyakumari|1
+Hyderabad|1
+Warangal|1
+Vijayawada|1
+Visakhapatnam|1
+Araku Valley|1
+Gandikota|1
+Tirupati|1
+Bhubaneswar|1
+Puri|1
+Konark|1
+Chilika Lake|1
+Koraput|1
+Kolkata|1
+Sundarbans|1
+Digha|1
+Bishnupur|1
+Shantiniketan|1
+Siliguri|1
+Darjeeling|1
+Kalimpong|1
+Gangtok|1
+Pelling|1
+Lachung|1
+Patna|1
+Bodh Gaya|1
+Rajgir|1
+Deoghar|1
+Ranchi|1
+Netarhat|1
+Guwahati|1
+Tezpur|1
+Kaziranga|1
+Majuli|1
+Sivasagar|1
+Dibrugarh|1
+Shillong|1
+Cherrapunji|1
+Dawki|1
+Mawlynnong|1
+Kohima|1
+Imphal|1
+Aizawl|1
+Agartala|1
+Itanagar|1
+Tawang|1
+Dirang|1
+Ziro|1
+Mechuka|1
+Port Blair|93
+Havelock (Swaraj Dweep)|93
+Neil Island (Shaheed Dweep)|93
+Agatti (Lakshadweep)|901000174
+Kullu|1
+Naggar|1
+Manikaran|1
+Tosh|1
+Malana|1
+Jibhi|1
+Chitkul|1
+Sangla|1
+Kalpa|1
+Nako|1
+Tabo|1
+Dhankar|1
+Kibber|1
+Keylong|1
+Jispa|1
+Sissu|1
+Palampur|1
+Kangra|1
+Baijnath|1
+Barot|1
+Chamba|1
+Khajjiar|1
+Bharmour|1
+Kufri|1
+Narkanda|1
+Chail|1
+Solan|1
+Mandi|1
+Rewalsar|1
+Sarahan|1
+Rampur Bushahr|1
+Nahan|1
+Paonta Sahib|1
+Una|1
+Hamirpur|1
+Bilaspur|1
+Chakrata|1
+Dhanaulti|1
+Kanatal|1
+New Tehri|1
+Uttarkashi|1
+Harsil|1
+Gangotri|1
+Barkot|1
+Janki Chatti|1
+Kedarnath|1
+Guptkashi|1
+Sonprayag|1
+Chopta|1
+Badrinath|1
+Govindghat|1
+Ghangaria|1
+Rudraprayag|1
+Devprayag|1
+Pauri|1
+Lansdowne|1
+Kausani|1
+Binsar|1
+Mukteshwar|1
+Bhimtal|1
+Ranikhet|1
+Pithoragarh|1
+Munsiyari|1
+Dharchula|1
+Chaukori|1
+Bageshwar|1
+Champawat|1
+Lohaghat|1
+Haldwani|1
+Kathgodam|1
+Roorkee|1
+Kashipur|1
+Rudrapur|1
+Khirsu|1
+Kargil|1
+Lamayuru|1
+Alchi|1
+Likir|1
+Hemis|1
+Thiksey|1
+Pangong Tso|1
+Tso Moriri|1
+Hanle|1
+Turtuk|1
+Hunder|1
+Padum|1
+Drass|1
+Patnitop|1
+Bhaderwah|1
+Kishtwar|1
+Doodhpathri|1
+Yusmarg|1
+Kokernag|1
+Verinag|1
+Aharbal|1
+Anantnag|1
+Baramulla|1
+Gurez|1
+Udhampur|1
+Kathua|1
+Ludhiana|1
+Jalandhar|1
+Patiala|1
+Bathinda|1
+Anandpur Sahib|1
+Rupnagar|1
+Pathankot|1
+Hoshiarpur|1
+Kapurthala|1
+Sultanpur Lodhi|1
+Fatehgarh Sahib|1
+Attari (Wagah border)|1
+Mohali|1
+Panchkula|1
+Kurukshetra|1
+Panipat|1
+Karnal|1
+Ambala|1
+Morni Hills|1
+Pinjore|1
+Sonipat|1
+Rohtak|1
+Hisar|1
+Gurugram|1
+Faridabad|1
+Noida|1
+Ghaziabad|1
+Meerut|1
+Mathura|1
+Govardhan|1
+Barsana|1
+Fatehpur Sikri|1
+Aligarh|1
+Bareilly|1
+Moradabad|1
+Kanpur|1
+Jhansi|1
+Chitrakoot|1
+Sarnath|1
+Kushinagar|1
+Gorakhpur|1
+Shravasti|1
+Kapilvastu (Piprahwa)|1
+Mirzapur|1
+Vindhyachal|1
+Chunar|1
+Naimisharanya|1
+Dudhwa|1
+Bithoor|1
+Saharanpur|1
+Etawah|1
+Ajmer|1
+Kota|1
+Alwar|1
+Sariska|1
+Bharatpur|1
+Deeg|1
+Neemrana|1
+Nawalgarh|1
+Fatehpur|1
+Jhunjhunu|1
+Churu|1
+Sikar|1
+Osian|1
+Khimsar|1
+Nagaur|1
+Barmer|1
+Kumbhalgarh|1
+Ranakpur|1
+Rajsamand|1
+Nathdwara|1
+Dungarpur|1
+Banswara|1
+Jhalawar|1
+Tonk|1
+Kishangarh|1
+Abhaneri|1
+Bhangarh|1
+Pali|1
+Rohet|1
+Phalodi|1
+Pokaran|1
+Sam Sand Dunes|1
+Kuldhara|1
+Khuri|1
+Gandhinagar|1
+Bhavnagar|1
+Palitana|1
+Junagadh|1
+Porbandar|1
+Jamnagar|1
+Gondal|1
+Morbi|1
+Mandvi|1
+Dholavira|1
+Lothal|1
+Modhera|1
+Patan|1
+Champaner|1
+Saputara|1
+Ambaji|1
+Dakor|1
+Nalsarovar|1
+Velavadar|1
+Anand|1
+Bharuch|1
+Valsad|1
+Navsari|1
+Dandi|1
+Daman|1
+Silvassa|1
+Tithal|1
+Bet Dwarka|1
+Mehsana|1
+Palanpur|1
+Thane|1
+Navi Mumbai|1
+Matheran|1
+Karjat|1
+Igatpuri|1
+Bhandardara|1
+Malshej Ghat|1
+Panchgani|1
+Satara|1
+Kaas Plateau|1
+Sangli|1
+Solapur|1
+Pandharpur|1
+Shirdi|1
+Shani Shingnapur|1
+Ahmednagar|1
+Lonar|1
+Amravati|1
+Akola|1
+Chikhaldara|1
+Tadoba|1
+Chandrapur|1
+Wardha|1
+Sevagram|1
+Nanded|1
+Latur|1
+Jalgaon|1
+Dhule|1
+Ganpatipule|1
+Ratnagiri|1
+Dapoli|1
+Harihareshwar|1
+Murud-Janjira|1
+Kashid|1
+Diveagar|1
+Vengurla|1
+Sawantwadi|1
+Amboli|1
+Bhimashankar|1
+Jejuri|1
+Alandi|1
+Paithan|1
+Daulatabad|1
+Sanchi|1
+Bhimbetka|1
+Vidisha|1
+Omkareshwar|1
+Maheshwar|1
+Pench|1
+Madhai (Satpura)|1
+Panna|1
+Amarkantak|1
+Mandla|1
+Seoni|1
+Sagar|1
+Shivpuri|1
+Datia|1
+Chanderi|1
+Burhanpur|1
+Rewa|1
+Satna|1
+Katni|1
+Dewas|1
+Ratlam|1
+Mhow|1
+Narmadapuram|1
+Bhedaghat|1
+Bilaspur (Chhattisgarh)|1
+Durg|1
+Bhilai|1
+Ambikapur|1
+Mainpat|1
+Chitrakote Falls|1
+Sirpur|1
+Panaji|1
+Arambol|1
+Calangute|1
+Mapusa|1
+Old Goa|1
+Agonda|1
+Colva|1
+Margao|1
+Vasco da Gama|1
+Mandrem|1
+Morjim|1
+Bidar|1
+Vijayapura (Bijapur)|1
+Kalaburagi (Gulbarga)|1
+Pattadakal|1
+Aihole|1
+Belur|1
+Halebidu|1
+Shravanabelagola|1
+Srirangapatna|1
+Bandipur|1
+Kabini (Nagarhole)|1
+BR Hills|1
+Kudremukh|1
+Agumbe|1
+Sringeri|1
+Dharmasthala|1
+Kukke Subramanya|1
+Kushalnagar (Bylakuppe)|1
+Shivamogga|1
+Jog Falls|1
+Sirsi|1
+Karwar|1
+Kumta|1
+Honnavar|1
+Bhatkal|1
+Kundapura|1
+Maravanthe|1
+Malpe|1
+Belagavi|1
+Hubballi|1
+Dharwad|1
+Ballari|1
+Hosapete|1
+Chitradurga|1
+Nandi Hills|1
+Ramanagara|1
+Hassan|1
+Melukote|1
+Kottayam|1
+Thrissur|1
+Palakkad|1
+Guruvayur|1
+Thalassery|1
+Mahe|1
+Vagamon|1
+Idukki|1
+Peermade|1
+Athirappilly|1
+Nelliampathy|1
+Ponmudi|1
+Poovar|1
+Mararikulam|1
+Cherai|1
+Fort Kochi|1
+Sultan Bathery|1
+Mananthavady|1
+Pamba (Sabarimala)|1
+Thenmala|1
+Malappuram|1
+Kumbakonam|1
+Chidambaram|1
+Velankanni|1
+Nagapattinam|1
+Tharangambadi|1
+Karaikal|1
+Kodiakkarai|1
+Vellore|1
+Salem|1
+Erode|1
+Tiruppur|1
+Hosur|1
+Hogenakkal|1
+Yelagiri|1
+Kolli Hills|1
+Pollachi|1
+Mettupalayam|1
+Kotagiri|1
+Masinagudi|1
+Theni|1
+Courtallam|1
+Tirunelveli|1
+Thoothukudi|1
+Tiruchendur|1
+Nagercoil|1
+Dhanushkodi|1
+Sivakasi|1
+Srivilliputhur|1
+Dindigul|1
+Palani|1
+Karur|1
+Pudukkottai|1
+Tiruvarur|1
+Mayiladuthurai|1
+Gingee|1
+Tiruttani|1
+Auroville|1
+Vedanthangal|1
+Pulicat|1
+Srikalahasti|1
+Nellore|1
+Ongole|1
+Guntur|1
+Amaravati|1
+Machilipatnam|1
+Rajahmundry|1
+Kakinada|1
+Horsley Hills|1
+Lepakshi|1
+Puttaparthi|1
+Anantapur|1
+Kurnool|1
+Belum Caves|1
+Srisailam|1
+Ahobilam|1
+Kadapa|1
+Lambasingi|1
+Srikakulam|1
+Vizianagaram|1
+Bheemunipatnam|1
+Nagarjuna Sagar|1
+Bhadrachalam|1
+Ramappa Temple|1
+Karimnagar|1
+Nizamabad|1
+Khammam|1
+Adilabad|1
+Yadagirigutta|1
+Nalgonda|1
+Ananthagiri Hills|1
+Cuttack|1
+Raghurajpur|1
+Gopalpur|1
+Berhampur|1
+Taptapani|1
+Daringbadi|1
+Rayagada|1
+Jeypore|1
+Baripada (Similipal)|1
+Bhitarkanika|1
+Chandipur|1
+Balasore|1
+Sambalpur|1
+Rourkela|1
+Paradip|1
+Satkosia|1
+Mirik|1
+Kurseong|1
+Lava|1
+Lolegaon|1
+Jaldapara|1
+Lataguri (Gorumara)|1
+Alipurduar|1
+Cooch Behar|1
+Malda|1
+Murshidabad|1
+Mayapur|1
+Chandannagar|1
+Mandarmani|1
+Bakkhali|1
+Gangasagar|1
+Diamond Harbour|1
+Kharagpur|1
+Jhargram|1
+Purulia|1
+Ajodhya Hills|1
+Mukutmanipur|1
+Durgapur|1
+Asansol|1
+Bardhaman|1
+Tarapith|1
+Howrah|1
+Namchi|1
+Ravangla|1
+Yuksom|1
+Zuluk|1
+Rinchenpong|1
+Lachen|1
+Aritar|1
+Vaishali|1
+Nalanda|1
+Pawapuri|1
+Kesariya|1
+Sasaram|1
+Muzaffarpur|1
+Darbhanga|1
+Bhagalpur|1
+Munger|1
+Valmiki Nagar|1
+Motihari|1
+Raxaul|1
+Purnia|1
+Jamshedpur|1
+Dhanbad|1
+Bokaro|1
+Hazaribagh|1
+Betla|1
+McCluskieganj|1
+Parasnath (Madhuban)|1
+Rajrappa|1
+Dumka|1
+Jorhat|1
+Silchar|1
+Haflong|1
+Nameri|1
+Barpeta Road (Manas)|1
+Pobitora|1
+Hajo|1
+Sualkuchi|1
+Diphu|1
+Bongaigaon|1
+Golaghat|1
+Tinsukia|1
+Digboi|1
+Nagaon|1
+Tura|1
+Mawsynram|1
+Jowai|1
+Bomdila|1
+Pasighat|1
+Roing|1
+Aalo|1
+Daporijo|1
+Namsai|1
+Tezu|1
+Bhalukpong|1
+Dimapur|1
+Mokokchung|1
+Mon|1
+Wokha|1
+Moirang (Loktak)|1
+Ukhrul|1
+Lunglei|1
+Champhai|1
+Udaipur (Tripura)|1
+Dharmanagar|1
+Unakoti|1
+Melaghar (Neermahal)|1
+Baratang|93
+Rangat|93
+Mayabunder|93
+Diglipur|93
+Long Island|93
+Little Andaman (Hut Bay)|265
+Wandoor|93
+Kavaratti|901000719
+Bangaram|901000720
+Kadmat|901000721
+Minicoy|901000722
+Rasapudipalem|1
+Pimpri-Chinchwad|1
+Kallakurichi|1
+Najafgarh|1
+Kalyan|1
+Virar|1
+Nowrangapur|1
+Bilimora|1
+Malegaon|1
+Gaya|1
+Ramgundam|1
+Davangere|1
+Korba|1
+Bhilwara|1
+Punasa|1
+Muzaffarnagar|1
+Shahjanpur|1
+Tumkur|1
+Parbhani|1
+Firozabad|1
+Kulti|1
+Bihar Sharif|1
+Rampur|1
+Greater Noida|1
+Ichalkaranji|1
+Jalna|1
+Ranipet|1
+Arrah|1
+Begusarai|1
+Gandhidham|1
+Mau|1
+Hapur|1
+Farrukhabad|1
+Katihar|1
+Sri Ganganagar|1
+Raichur|1
+Nadiad|1
+Singrauli|1
+Eluru|1
+Yamuna Nagar|1
+Nandyal|1
+Chapra|1
+Khandwa|1
+Morena|1
+Gyanpur|1
+Bulandshahr|1
+Bhind|1
+Sambhal|1
+Bhiwani|1
+Kumarapalayam|1
+Mahbubnagar|1
+Bhusawal|1
+Raebareli|1
+Phusro|1
+Adoni|1
+Sujangarh|1
+Sirsa|1
+Dinapur Nizamat|1
+Bahraigh|1
+Guna|1
+Shahuwadi|1
+Madanapalle|1
+Surendranagar|1
+Neyveli|1
+Proddatur|1
+Amroha|1
+Chhindwara|1
+Cuddalore|1
+Gadag-Betageri|1
+Haldia|1
+Raiganj|1
+Jaunpur|1
+Jind|1
+Thenali|1
+Sitapur|1
+Bhadravati|1
+Moga|1
+Raj-Nandgaon|1
+Robertsonpet|1
+Budaun|1
+Chittoor|1
+Jaigaon|1
+Batala|1
+Orai|1
+Saharsa|1
+Hanumangarh|1
+Balurghat|1
+Banda|1
+Hindupur|1
+Beawar|1
+Raigarh|1
+Shantipur|1
+Hajipur|1
+Bhimavaram|1
+Beed|1
+Krishnanagar|1
+Abohar|1
+Kaithal|1
+Godhra|1
+Rewari|1
+Basirhat City|1
+Chhatarpur|1
+Mandsaur|1
+Lakhimpur|1
+Damoh|1
+Habra|1
+Kolar|1
+Mandya|1
+Madhurampur Dehri|1
+Kanchrapara|1
+Maler Kotla|1
+Siwan|1
+Bankura|1
+Gonda City|1
+Dhaulpur|1
+Gondia|1
+Bettiah|1
+Palwal|1
+Raniganj|1
+Etah|1
+Pilibhit|1
+Rajapalayam|1
+Botad|1
+Deoria|1
+Nimach|1
+Yavatmal|1
+Khanna|1
+Hathras|1
+Lalitpur|1
+Guntakal|1
+Kanhangad|1
+Hardoi|1
+Dharmavaram|1
+Vejalpur|1
+Bhadrak|1
+Gangapur|1
+Dohad|1
+Barshi|1
+Jetpur|1
+Gudivada|1
+Baran|1
+Amreli|1
+Narasaraopet|1
+Muktsar|1
+Azamgarh|1
+Barnala|1
+Khargone|1
+Basti|1
+Gangavati|1
+Ambur|1
+Giridih|1
+Tadepalligudem|1
+Chanduasi|1
+Bagaha|1
+Achalpur|1
+Dharashiv|1
+Bagalkot|1
+Suriapet|1
+Bangaon|1
+Deesa|1
+Navadwip|1
+Nandurbar|1
+Sultanpur|1
+Firozpur|1
+Pandit Deen Dayal Upadhyaya Nagar|1
+Sehore|1
+Tadpatri|1
+Jalpaiguri|1
+Mangalagiri|1
+Ranebennur|1
+Khurja|1
+Kishanganj|1
+Ponnani|1
+Hindaun|1
+Bhiwadi|1
+Miryalaguda|1
+Jagtial|1
+Udgir|1
+Nagda|1
+Betul|1
+Jahanabad|1
+Ghazipur|1
+Buxar|1
+Aurangabad|1
+Hinganghat|1
+Dhamtari|1
+Chilakalurupet|1
+Chirmiri|1
+Itarsi|1
+Phagwara|1
+Luckeesarai|1
+Shikohabad|1
+Kasganj|1
+Khambhat|1
+Mahuva|1
+Balangir|1
+Nawada|1
+Shamli|1
+Jharsuguda|1
+Chalisgaon|1
+Villupuram|1
+Amalner|1
+Sardarshahr|1
+Sahibganj|1
+Paramagudi|1
+Tiruchengode|1
+Emmiganur|1
+Vaniyambadi|1
+Kovilpatti|1
+Parli Vaijnath|1
+Mainpuri|1
+Khamgaon|1
+Makrana|1
+Gudiyatham|1
+Dhar|1
+Baraut|1
+Doddaballapura|1
+Chirala|1
+Akot|1
+Rajpura|1
+Ballarpur|1
+Kot Kapura|1
+Bhandara|1
+Rayachoti|1
+Kadayanallur|1
+Kavali|1
+Roha|1
+Kadiri|1
+Shahdol|1
+Shrirampur|1
+Mahoba|1
+Ramgarh|1
+Contai|1
+Sangrur|1
+Nirmal|1
+Deoband|1
+Tanda|1
+Jhumri Telaiya|1
+Aruppukkottai|1
+Faridkot|1
+Jamui|1
+Anjar|1
+Paralakhemundi|1
+Hansi|1
+Anakapalle|1
+Sarni|1
+Dausa|1
+Hingoli|1
+Baruni|1
+Bijnor|1
+Dhoraji|1
+Balaghat|1
+Najibabad|1
+Harihar|1
+Sirsilla|1
+Karauli|1
+Mansa|1
+Jangipur|1
+Saunda|1
+Maraimalainagar|1
+Ashoknagar|1
+Malout|1
+Kadi|1
+Palakollu|1
+Himatnagar|1
+Dholka|1
+Bargarh|1
+Kairana|1
+Brajarajnagar|1
+Kamareddi|1
+Palwancha|1
+Manmad|1
+Gokak|1
+Tikamgarh|1
+Arakkonam|1
+Araria|1
+Bhadohi|1
+Abu Dhabi|1
+Al Ain|1
+Dubai|1
+Fujairah|1
+Ras Al Khaimah|1
+Sharjah|1
+Saranda (Albania)|1
+Tirana|1
+Dilijan|1
+Goris|1
+Gyumri|1
+Yerevan|1
+Bariloche|3
+Buenos Aires|3
+Cordoba (Argentina)|3
+El Calafate (Perito Moreno)|3
+Iguazu Falls (Puerto Iguazu)|3
+Mendoza|3
+Salta|3
+Ushuaia|3
+Graz|1
+Hallstatt|1
+Innsbruck|1
+Salzburg|1
+Vienna|1
+Adelaide|4
+Alice Springs|4
+Blue Mountains (Katoomba)|4
+Brisbane|4
+Broome|4
+Byron Bay|4
+Cairns|4
+Canberra|4
+Darwin (Kakadu)|4
+Fraser Island (K'gari)|4
+Gold Coast|4
+Great Barrier Reef (Port Douglas)|4
+Great Ocean Road (Apollo Bay)|4
+Hobart (Tasmania)|32
+Kangaroo Island|4
+Margaret River|4
+Melbourne|4
+Perth|4
+Rottnest Island|1033
+Sydney|4
+Uluru (Ayers Rock)|4
+Whitsundays (Airlie Beach)|4
+Mostar|1
+Sarajevo|1
+Plovdiv|1
+Sofia|1
+Coroico (Death Road)|3
+La Paz|3
+Santa Cruz (Bolivia)|3
+Sucre|3
+Uyuni (Salt Flats)|3
+Brasilia|3
+Fernando de Noronha|1150
+Florianopolis|3
+Foz do Iguacu|3
+Lencois Maranhenses (Barreirinhas)|3
+Manaus (Amazon)|3
+Paraty|3
+Recife|3
+Rio de Janeiro|3
+Salvador (Bahia)|3
+Sao Paulo|3
+Nassau|375
+Bumthang|1
+Haa Valley|1
+Paro|1
+Phobjikha (Gangtey)|1
+Punakha|1
+Thimphu|1
+Trongsa|1
+Chobe (Kasane)|1
+Maun (Okavango Delta)|1
+Belize City|3
+San Pedro (Ambergris Caye)|3
+Banff|3
+Calgary|3
+Halifax|3
+Jasper|3
+Montreal|3
+Niagara Falls (Ontario)|3
+Ottawa|3
+Quebec City|3
+Toronto|3
+Vancouver|3
+Whistler|3
+Bern|1
+Geneva|1
+Grindelwald|1
+Interlaken|1
+Lausanne|1
+Lucerne|1
+Lugano|1
+St. Moritz|1
+Zermatt|1
+Zurich|1
+Rarotonga (Cook Islands)|720
+Easter Island (Hanga Roa)|467
+Pucon|3
+Puerto Natales (Torres del Paine)|3
+Punta Arenas|3
+San Pedro de Atacama|3
+Santiago|3
+Valparaiso|3
+Beijing|1
+Chengdu|1
+Chongqing|1
+Dali|1
+Dunhuang|1
+Guangzhou|1
+Guilin|1
+Guiyang|1
+Hangzhou|1
+Harbin|1
+Huangshan|1
+Kashgar|1
+Kunming|1
+Lanzhou|1
+Lhasa|1
+Lijiang|1
+Luoyang|1
+Macau|1
+Nanjing|1
+Pingyao|1
+Qingdao|1
+Sanya|48
+Shanghai|1
+Shangri-La (Zhongdian)|1
+Shenzhen|1
+Suzhou|1
+Tianjin|1
+Urumqi|1
+Wuhan|1
+Xi'an|1
+Xiamen|1
+Xining|1
+Yangshuo|1
+Zhangjiajie|1
+Bogotá|3
+Cali|3
+Cartagena|3
+Leticia (Amazon)|3
+Medellín|3
+Salento|3
+San Andres Island|901001148
+Santa Marta|3
+Tayrona Park (Palomino)|3
+Villa de Leyva|3
+La Fortuna (Arenal)|3
+Manuel Antonio|3
+Monteverde|3
+San Jose (Costa Rica)|3
+Tamarindo|3
+Havana|26
+Trinidad (Cuba)|26
+Varadero|26
+Brno|1
+Cesky Krumlov|1
+Karlovy Vary|1
+Pilsen|1
+Prague|1
+Berlin|1
+Cologne|1
+Dresden|1
+Dusseldorf|1
+Frankfurt|1
+Garmisch-Partenkirchen|1
+Hamburg|1
+Heidelberg|1
+Munich|1
+Nuremberg|1
+Rothenburg ob der Tauber|1
+Stuttgart|1
+Aarhus|1
+Copenhagen|1
+Odense|1
+Punta Cana|33
+Santo Domingo|33
+Banos (Ecuador)|3
+Cuenca (Ecuador)|3
+Galapagos (Puerto Ayora)|85
+Guayaquil|3
+Quito|3
+Tallinn|1
+Abu Simbel|1
+Alexandria|1
+Aswan|1
+Cairo|1
+Dahab|1
+Hurghada|1
+Luxor|1
+Marsa Alam|1
+Sharm El Sheikh|1
+Siwa Oasis|1
+Barcelona|1
+Bilbao|1
+Cordoba|1
+Girona|1
+Granada|1
+Ibiza|237
+Madrid|1
+Malaga|1
+Palma (Mallorca)|111
+Salamanca|1
+San Sebastian|1
+Santiago de Compostela|1
+Seville|1
+Tenerife (Costa Adeje)|162
+Toledo|1
+Valencia|1
+Addis Ababa|1
+Lalibela|1
+Helsinki|1
+Rovaniemi|1
+Denarau Island (Fiji)|81
+Mamanuca Islands|81
+Nadi|81
+Suva|81
+Ajaccio (Corsica)|43
+Annecy|1
+Avignon|1
+Biarritz|1
+Bordeaux|1
+Cannes|1
+Carcassonne|1
+Chamonix|1
+Colmar|1
+Lourdes|1
+Lyon|1
+Marseille|1
+Mont Saint-Michel|1
+Nice|1
+Paris|1
+Strasbourg|1
+Toulouse|1
+Versailles|1
+Bath|11
+Belfast|25
+Brighton|11
+Cambridge|11
+Cardiff|11
+Edinburgh|11
+Glasgow|11
+Inverness|11
+Isle of Skye|11
+Lake District (Windermere)|11
+Liverpool|11
+London|11
+Manchester|11
+Oxford|11
+Snowdonia (Betws-y-Coed)|11
+York|11
+Batumi|1
+Kazbegi (Stepantsminda)|1
+Kutaisi|1
+Mestia (Svaneti)|1
+Sighnaghi (Kakheti)|1
+Tbilisi|1
+Accra|1
+Cape Coast|1
+Athens|1
+Chania|75
+Corfu|1
+Crete (Heraklion)|75
+Delphi|1
+Meteora (Kalambaka)|1
+Mykonos|1
+Naxos|166
+Rhodes|182
+Santorini|494
+Thessaloniki|1
+Antigua (Guatemala)|3
+Lake Atitlan (Panajachel)|3
+Tikal (Flores)|3
+Hong Kong|1
+Tai O (Lantau Island)|1
+Tsim Sha Tsui (Kowloon)|1
+Roatan|369
+Utila (Honduras)|667
+Dubrovnik|1
+Hvar|1
+Plitvice Lakes|1
+Rovinj|1
+Split|1
+Zadar|1
+Zagreb|1
+Budapest|1
+Debrecen|1
+Eger|1
+Lake Balaton (Siofok)|1
+Ambon|59
+Amed (Bali)|1
+Bali (Seminyak)|1
+Bali (Ubud)|1
+Balikpapan|9
+Banda Aceh|1
+Bandung|1
+Banyuwangi (Ijen)|1
+Borobudur (Magelang)|1
+Bukittinggi|1
+Canggu (Bali)|1
+Flores (Moni, Kelimutu)|39
+Gili Air|39
+Gili Trawangan|39
+Jakarta|1
+Komodo (Labuan Bajo)|39
+Labuan Bajo|39
+Lake Toba (Parapat)|1
+Lombok (Kuta)|39
+Makassar|18
+Malang|1
+Manado (Bunaken)|18
+Medan|1
+Mount Bromo (Cemoro Lawang)|1
+Mount Rinjani (Sembalun)|39
+Munduk (Bali)|1
+Nusa Lembongan|1
+Nusa Penida|1
+Padang|1
+Pontianak|9
+Raja Ampat (Waisai)|8
+Sanur (Bali)|1
+Semarang|1
+Senggigi (Lombok)|39
+Solo (Surakarta)|1
+Sumba (Waingapu)|76
+Surabaya|1
+Tana Toraja (Rantepao)|18
+Uluwatu (Bali)|1
+Yogyakarta|1
+Cork|25
+Dingle|25
+Dublin|25
+Galway|25
+Killarney|25
+Akureyri|16
+Blue Lagoon (Grindavik)|16
+Reykjavik|16
+Vik (South Iceland)|16
+Amalfi|1
+Bari|1
+Bologna|1
+Cagliari (Sardinia)|43
+Capri|1
+Catania (Etna)|1
+Cinque Terre (Monterosso)|1
+Dolomites (Cortina)|1
+Florence|1
+Genoa|1
+Lake Como (Bellagio)|1
+Lecce|1
+Matera|1
+Milan|1
+Naples|1
+Palermo|1
+Pisa|1
+Pompeii|1
+Positano|1
+Rome|1
+Siena|1
+Sorrento|1
+Taormina|1
+Turin|1
+Venice|1
+Verona|1
+Montego Bay|74
+Amman|1
+Aqaba|1
+Dead Sea (Jordan)|1
+Jerash|1
+Madaba|1
+Petra|1
+Wadi Rum|1
+Arashiyama|12
+Asahikawa|28
+Beppu|12
+Fukuoka|12
+Hakodate|28
+Hakone|12
+Himeji|12
+Hiroshima|12
+Ishigaki|215
+Kagoshima|12
+Kamakura|12
+Kanazawa|12
+Kobe|12
+Koyasan|12
+Kumamoto|12
+Kushiro|28
+Kyoto|12
+Matsumoto|12
+Matsuyama|12
+Miyakojima|389
+Mount Fuji (Kawaguchiko)|12
+Nagano|12
+Nagasaki|12
+Nagoya|12
+Naoshima|12
+Nara|12
+Nikko|12
+Niseko|28
+Okayama|12
+Okinawa (Naha)|170
+Osaka|12
+Otaru|28
+Sado Island|240
+Sapporo|28
+Sendai|12
+Shirakawa-go|12
+Takamatsu|12
+Takayama|12
+Tokyo|12
+Yakushima|275
+Yokohama|12
+Amboseli|1
+Diani Beach|1
+Lamu|1
+Masai Mara (Talek)|1
+Mombasa|1
+Nairobi|1
+Nakuru|1
+Banlung|1
+Battambang|1
+Kampot|1
+Kep|1
+Koh Rong|1
+Kratie|1
+Phnom Penh|1
+Siem Reap|1
+Sihanoukville|1
+Andong|1
+Busan|1
+Daegu|1
+Gangneung|1
+Gwangju|1
+Gyeongju|1
+Incheon|1
+Jeju|176
+Jeonju|1
+Jinju|1
+Seoul|1
+Sokcho (Seoraksan)|1
+Suwon|1
+Tongyeong|1
+Ulleungdo|647
+Yeosu|1
+Luang Namtha|1
+Luang Prabang|1
+Muang Ngoi|1
+Nong Khiaw|1
+Pakse|1
+Phonsavan|1
+Si Phan Don (4000 Islands)|1
+Thakhek|1
+Vang Vieng|1
+Vientiane|1
+Anuradhapura|36
+Arugam Bay|36
+Bentota|36
+Colombo|36
+Dambulla|36
+Ella|36
+Galle|36
+Hikkaduwa|36
+Jaffna|36
+Kandy|36
+Mirissa|36
+Negombo|36
+Nuwara Eliya|36
+Polonnaruwa|36
+Sigiriya|36
+Tangalle|36
+Tissamaharama (Yala)|36
+Trincomalee|36
+Unawatuna|36
+Vilnius|1
+Riga|1
+Agadir|1
+Casablanca|1
+Chefchaouen|1
+Essaouira|1
+Fes|1
+Imlil (Atlas)|1
+Marrakech|1
+Meknes|1
+Merzouga (Sahara)|1
+Ouarzazate|1
+Rabat|1
+Tangier|1
+Budva|1
+Kotor|1
+Antananarivo|10
+Nosy Be (Madagascar)|10
+Valletta (Malta)|338
+Flic en Flac|190
+Grand Baie (Mauritius)|190
+Le Morne|190
+Mauritius (Port Louis)|190
+Fuvahmulah|901001502
+Hanimaadhoo|1002
+Hulhumalé|901001504
+Maafushi|901001505
+Malé|901001506
+Cabo San Lucas|3
+Cancun|3
+Chichen Itza (Valladolid)|3
+Guadalajara|3
+Guanajuato|3
+Isla Mujeres|3
+Merida|3
+Mexico City|3
+Monterrey|3
+Oaxaca|3
+Playa del Carmen|3
+Puebla|3
+Puerto Escondido|3
+Puerto Vallarta|3
+San Cristobal de las Casas|3
+San Miguel de Allende|3
+Tulum|3
+Cameron Highlands|1
+George Town (Penang)|1
+Ipoh|1
+Johor Bahru|1
+Kota Bharu|1
+Kota Kinabalu|9
+Kuala Lumpur|1
+Kuching|9
+Langkawi|1
+Malacca|1
+Miri|9
+Mulu National Park|9
+Penang|1
+Perhentian Islands|1
+Sandakan|9
+Semporna (Sipadan)|9
+Taman Negara (Kuala Tahan)|1
+Tioman Island|420
+Etosha (Okaukuejo)|1
+Sossusvlei (Sesriem)|1
+Swakopmund|1
+Windhoek|1
+Granada (Nicaragua)|3
+San Juan del Sur|3
+Amsterdam|1
+Eindhoven|1
+Rotterdam|1
+The Hague|1
+Utrecht|1
+Bergen|1
+Geiranger|1
+Lofoten (Svolvaer)|1
+Oslo|1
+Stavanger (Preikestolen)|1
+Tromso|1
+Bandipur (Nepal)|1
+Bhaktapur|1
+Birgunj|1
+Chhomrong (Annapurna)|1
+Chitwan (Sauraha)|1
+Janakpur|1
+Jomsom (Mustang)|1
+Kathmandu|1
+Lukla|1
+Lumbini|1
+Nagarkot|1
+Namche Bazaar|1
+Patan (Lalitpur)|1
+Pokhara|1
+Abel Tasman (Nelson)|19
+Auckland|23
+Bay of Islands (Paihia)|23
+Christchurch|19
+Franz Josef|19
+Kaikoura|19
+Milford Sound (Te Anau)|19
+Queenstown|19
+Rotorua|23
+Taupo|23
+Wanaka|19
+Wellington|23
+Jebel Akhdar|1
+Khasab (Musandam)|1
+Muscat|1
+Nizwa|1
+Salalah|1
+Sur|1
+Wahiba Sands|1
+Bocas del Toro|3
+Boquete|3
+Panama City|3
+San Blas (Guna Yala)|3
+Aguas Calientes|3
+Arequipa|3
+Cusco|3
+Huaraz|3
+Iquitos|3
+Lima|3
+Machu Picchu|3
+Nazca|3
+Ollantaytambo|3
+Paracas|3
+Puno (Lake Titicaca)|3
+Trujillo (Peru)|3
+Bora Bora (Vaitape)|781
+Moorea|633
+Papeete (Tahiti)|233
+Bacolod|42
+Baguio|15
+Banaue|15
+Bohol (Panglao)|42
+Boracay|42
+Cagayan de Oro|15
+Camiguin|15
+Cebu|42
+Coron|58
+Davao|15
+Dumaguete|42
+El Nido|58
+Iloilo|42
+Legazpi (Mayon)|15
+Malapascua|42
+Manila|15
+Moalboal|42
+Puerto Princesa|58
+Sagada|15
+Siargao (General Luna)|15
+Subic Bay|15
+Tacloban|15
+Tagaytay|15
+Vigan|15
+Auschwitz (Oswiecim)|1
+Gdansk|1
+Krakow|1
+Poznan|1
+Warsaw|1
+Wroclaw|1
+Zakopane|1
+Azores (Ponta Delgada)|245
+Coimbra|1
+Evora|1
+Faro (Algarve)|1
+Lagos (Algarve)|1
+Lisbon|1
+Madeira (Funchal)|274
+Porto|1
+Sintra|1
+Al Wakrah|1
+Doha|1
+Brasov (Transylvania)|1
+Bucharest|1
+Cluj-Napoca|1
+Sibiu|1
+Belgrade|1
+Kigali|1
+Volcanoes National Park (Musanze)|1
+Praslin|536
+Victoria (Mahe, Seychelles)|405
+Gothenburg|1
+Kiruna (Abisko)|1
+Malmo|1
+Stockholm|1
+Singapore|1
+Lake Bled|1
+Ljubljana|1
+Dakar|1
+Ayutthaya|1
+Bangkok|1
+Chiang Khong|1
+Chiang Mai|1
+Chiang Rai|1
+Hat Yai|1
+Hua Hin|1
+Kanchanaburi|1
+Khao Sok|1
+Khon Kaen|1
+Koh Chang|1
+Koh Lanta|1
+Koh Lipe|901001682
+Koh Phangan|1
+Koh Phi Phi|1005
+Koh Samui|1
+Koh Tao|844
+Krabi|1
+Lopburi|1
+Mae Hong Son|1
+Nakhon Ratchasima|1
+Nan|1
+Pai|1
+Pak Chong (Khao Yai)|1
+Pattani|1
+Pattaya|1
+Phuket|1
+Sukhothai|1
+Surat Thani|1
+Trang|1
+Ubon Ratchathani|1
+Udon Thani|1
+Djerba|1
+Sousse|1
+Tunis|1
+Alacati|1
+Ankara|1
+Antalya|1
+Bodrum|1
+Bursa|1
+Canakkale (Troy)|1
+Cappadocia (Göreme)|1
+Fethiye|1
+Gaziantep|1
+Istanbul|1
+Izmir|1
+Kars (Ani)|1
+Kas|1
+Konya|1
+Mardin|1
+Marmaris|1
+Pamukkale|1
+Selcuk (Ephesus)|1
+Trabzon|1
+Van|1
+Alishan|46
+Hualien (Taroko Gorge)|46
+Jiufen|46
+Kaohsiung|46
+Kenting|46
+Sun Moon Lake|46
+Taichung|46
+Tainan|46
+Taipei|46
+Taitung|46
+Arusha|1
+Dar es Salaam|1
+Moshi (Kilimanjaro)|1
+Ngorongoro (Karatu)|1
+Nungwi (Zanzibar)|193
+Serengeti (Seronera)|1
+Stone Town (Zanzibar)|193
+Zanzibar|193
+Bwindi (Kisoro)|1
+Kampala|1
+Anchorage (Alaska)|3
+Atlanta|3
+Austin|3
+Big Island (Kailua-Kona)|79
+Boston|3
+Chicago|3
+Denver|3
+Grand Canyon (South Rim)|3
+Honolulu|192
+Key West|523
+Las Vegas|3
+Los Angeles|3
+Maui (Kahului)|114
+Miami|3
+Nashville|3
+New Orleans|3
+New York|3
+Orlando|3
+Philadelphia|3
+Portland (Oregon)|3
+Salt Lake City|3
+San Antonio|3
+San Diego|3
+San Francisco|3
+Savannah|3
+Seattle|3
+Sedona|3
+Washington DC|3
+Yellowstone (West Yellowstone)|3
+Yosemite (Mariposa)|3
+Zion (Springdale)|3
+Colonia del Sacramento|3
+Montevideo|3
+Punta del Este|3
+Bukhara|1
+Fergana|1
+Khiva|1
+Samarkand|1
+Tashkent|1
+Termez|1
+Buon Ma Thuot|1
+Can Tho|1
+Cao Bang|1
+Cat Ba Island|1
+Con Dao|686
+Da Lat|1
+Da Nang|1
+Dien Bien Phu|1
+Dong Hoi (Phong Nha)|1
+Ha Giang|1
+Ha Long Bay|1
+Haiphong|1
+Hanoi|1
+Ho Chi Minh City|1
+Hoi An|1
+Hue|1
+Kon Tum|1
+Mui Ne|1
+Nha Trang|1
+Ninh Binh|1
+Phu Quoc|1
+Quy Nhon|1
+Sa Pa Valley (Lao Cai)|1
+Sapa|1
+Tuy Hoa|1
+Vinh|1
+Vung Tau|1
+Cape Town|1
+Drakensberg (Underberg)|1
+Durban|1
+Garden Route (Knysna)|1
+Hermanus|1
+Johannesburg|1
+Kruger Park (Hazyview)|1
+Port Elizabeth (Gqeberha)|1
+Pretoria|1
+Stellenbosch|1
+Livingstone (Zambia)|1
+Victoria Falls (Zimbabwe)|1

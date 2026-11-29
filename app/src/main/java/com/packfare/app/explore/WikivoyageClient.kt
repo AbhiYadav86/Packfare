@@ -72,6 +72,32 @@ class WikivoyageClient(
         )
     }
 
+    /**
+     * For a town with no Wikivoyage article: the intro of the Wikipedia article about it, found by
+     * coordinates (use a client pointed at en.wikipedia.org). Returns (title, intro) or null.
+     */
+    suspend fun geoSummary(name: String, lat: Double, lon: Double): Pair<String, String>? {
+        val found = get(
+            "action" to "query",
+            "list" to "geosearch",
+            "gscoord" to "$lat|$lon",
+            "gsradius" to "10000",
+            "gslimit" to "15",
+            "gsprimary" to "primary",
+        ).optJSONObject("query")?.optJSONArray("geosearch") ?: return null
+        val candidates = (0 until found.length()).map { i ->
+            val o = found.getJSONObject(i)
+            o.getString("title") to o.optInt("dist", 0)
+        }
+        val title = WikipediaGeo.pick(candidates, name) ?: return null
+        val page = get(
+            "action" to "query", "prop" to "extracts", "exintro" to "1", "explaintext" to "1",
+            "redirects" to "1", "titles" to title,
+        ).optJSONObject("query")?.optJSONArray("pages")?.optJSONObject(0) ?: return null
+        val text = page.optString("extract").trim()
+        return if (text.length < 40) null else title to text.take(1_200)
+    }
+
     private suspend fun get(vararg params: Pair<String, String>): JSONObject = withContext(Dispatchers.IO) {
         val query = (params.toList() + ("format" to "json") + ("formatversion" to "2"))
             .joinToString("&") { (k, v) -> "$k=${URLEncoder.encode(v, "UTF-8")}" }

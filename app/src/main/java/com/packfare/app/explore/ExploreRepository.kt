@@ -8,6 +8,7 @@ import com.packfare.app.domain.CostTier
 import com.packfare.app.domain.DailyCosts
 import com.packfare.app.domain.Destination
 import com.packfare.app.domain.Destinations
+import com.packfare.app.domain.PlaceBlurb
 
 /** A place as Explore shows it: article text + live prices + our table, merged. */
 data class PlaceInfo(
@@ -52,6 +53,8 @@ data class PlaceInfo(
 class ExploreRepository(
     private val client: WikivoyageClient,
     private val dao: ExtrasDao,
+    /** Pointed at en.wikipedia.org: intro text for towns that have no Wikivoyage article. */
+    private val wikipedia: WikivoyageClient = WikivoyageClient(baseUrl = "https://en.wikipedia.org/w/api.php"),
 ) {
     fun recent() = dao.recentPlaces()
 
@@ -64,7 +67,7 @@ class ExploreRepository(
 
         val page = runCatching { client.page(title) }.getOrNull()
             ?: return cached?.toInfo(fromCache = true) // offline: fall back to the old copy
-                ?: Destinations.find(title)?.let { offlineInfo(it) } // no article (or offline): Packfare's own data
+                ?: Destinations.find(title)?.let { local -> wikipediaInfo(title, local) ?: offlineInfo(local) } // no guide: Wikipedia, then our own data
         val entity = PlaceCacheEntity(page.title, page.summary, page.lat, page.lon, page.wikitext)
         dao.cachePlace(entity)
         if (page.title != title) dao.cachePlace(entity.copy(title = title)) // remember the redirect too
@@ -114,10 +117,19 @@ class ExploreRepository(
         return stats?.sleep.orEmpty().sortedBy { it.pricePaise }
     }
 
+    /** Wikipedia's intro for a town the guide doesn't cover; cached like any place so it works offline later. */
+    private suspend fun wikipediaInfo(title: String, d: Destination): PlaceInfo? {
+        if (!d.bulk) return null
+        val (_, text) = runCatching { wikipedia.geoSummary(d.name, d.lat, d.lon) }.getOrNull() ?: return null
+        val entity = PlaceCacheEntity(title, text, d.lat, d.lon, "")
+        dao.cachePlace(entity)
+        return entity.toInfo(fromCache = false)
+    }
+
     /** A place page built only from Packfare's table: costs, map, fares and flights still work. */
     private fun offlineInfo(d: Destination) = PlaceInfo(
         title = d.name,
-        summary = "",
+        summary = if (d.bulk) PlaceBlurb.of(d) else "",
         lat = d.lat,
         lon = d.lon,
         stats = WikivoyageParser.parse(""),

@@ -124,7 +124,14 @@ data class Destination(
     val pop: Int = 0,
     /** Comes from a generated world pack (thousands of towns): kept out of map pins and theme picks. */
     val bulk: Boolean = false,
+    /** Landmass id (0 = unknown): places on different landmasses are cut off from each other by sea. */
+    val landmass: Int = 0,
 ) {
+    /** True when a road or rail trip between the two is impossible: an island flag, or (for pack places) different landmasses. */
+    fun separatedByWater(other: Destination): Boolean =
+        island || other.island ||
+            ((bulk || other.bulk) && landmass != 0 && other.landmass != 0 && landmass != other.landmass)
+
     val isIndia: Boolean get() = iso == "IN"
     val baseline: DailyCosts get() = DailyCosts.forTier(tier, costFactor)
 
@@ -389,7 +396,12 @@ object Destinations {
     )
 
     /** Every searchable place: hubs, hand-made towns and sights, then the generated world packs (about 20,000 in all). */
-    val all: List<Destination> by lazy { hubs + ExtraDestinations.parse(regionCodes, permitCodes) + World.places + WorldPack.places }
+    val all: List<Destination> by lazy {
+        val hand = WorldPack.handLandmass
+        (hubs + ExtraDestinations.parse(regionCodes, permitCodes) + World.places).map { d ->
+            hand[d.name]?.let { d.copy(landmass = it) } ?: d
+        } + WorldPack.places
+    }
 
     val regions: List<String> get() = hubs.map { it.region }.distinct()
 

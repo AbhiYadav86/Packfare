@@ -67,7 +67,7 @@ object GlobalFares {
         if (listOf(from.lat, from.lon, to.lat, to.lon).any { it.isNaN() } || from.name == to.name) return emptyList()
         val straight = km(from, to)
         val result = mutableListOf<RouteOption>()
-        val water = from.island || to.island
+        val water = from.separatedByWater(to)
         val sameGroup = group(from) != null && group(from) == group(to)
         val landOk = !water && straight <= (if (from.iso == to.iso) 1_500.0 else 800.0) && (from.iso == to.iso || sameGroup)
         if (landOk) {

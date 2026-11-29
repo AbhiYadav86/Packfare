@@ -4,6 +4,12 @@ An offline-first Android app for backpackers in India (Indian and international)
 suggested budget, tracks daily spending and cash, maps the route with fare estimates, splits costs
 with travel buddies, scans receipts and keeps travel documents in an encrypted vault.
 
+## v0.24 – Islands and guide text for the 20k places
+
+- Every town now carries a landmass id (computed from the open `global-land-mask` dataset; straits under about 10 km count as connected because road ferries and bridges cross them). Between different landmasses Packfare offers flights only: no train, bus or taxi across open sea (Manila to Cebu, London to Lille). Hand-made places keep their old rules.
+- Towns with no Wikivoyage article now show the intro of their Wikipedia article (found by coordinates and matched by name, saved on the phone for offline) or, offline, a short factual summary built from Packfare's own data: size, country, nearest airport.
+- Known limits: the land mask is about 5 km per cell, so tiny islands and narrow channels can be misjudged; Wikipedia matching skips a town when no nearby article has its name.
+
 ## v0.23 – 20,000 places (world pack 1)
 
 - Packfare now knows about 20,000 places: the hand-made guide plus an 18,200-town pack built from GeoNames (CC BY 4.0), each with a stable GeoNames ID. Twelve more countries were added (Belgium, Slovakia, Cyprus, Saudi Arabia, Kuwait, Bahrain, Israel, Kazakhstan, Kyrgyzstan, Azerbaijan, Bangladesh, Pakistan), 112 in all.
