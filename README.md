@@ -4,10 +4,18 @@ An offline-first Android app for backpackers in India (Indian and international)
 suggested budget, tracks daily spending and cash, maps the route with fare estimates, splits costs
 with travel buddies, scans receipts and keeps travel documents in an encrypted vault.
 
+## v0.27 – Pack 3: about 100,000 places
+
+- 50,000 more small towns, bringing Packfare to 99,918 places: the 22,015 places with full data, plus a 77,903-town "tail" of small GeoNames towns (1,000+ people, no population figure). Search, lookup, nearest-place and country lists all reach the tail; it always ranks after every other match.
+- The tail is stored in compact arrays rather than one object per town, and a place object is built only when a search or list needs it. Measured on a desktop JVM, all 100,000 places take about 12 MB of memory and under a second to load in the background; please time it on a mid-range Android phone.
+- The new towns were picked on a finer grid (about 3 to 10 km), after the parks, treks and sights, then admin seats, with each country capped at 12% of the pack. Names stay unique across the whole app; earlier names are unchanged, so saved trips still find their places.
+- Tail towns have no rail and no flight unless an airport lies within 250 km; costs use the country's average level.
+- This is the point where a real database (SQLite or similar) starts to beat arrays in memory. The next packs should move there; the plan document covers the design.
+
 ## v0.26 – Pack 2: about 50,000 places, with parks, treks and sights
 
-- 29,891 more places (49,918 in all). 399 are hand-written national parks, treks and natural sights (Grand Canyon, Yosemite, Everest Base Camp, Annapurna Circuit, Inca-trail style routes, Kilimanjaro, Torres del Paine, Tour du Mont Blanc and Indian Himalayan treks such as Kedarkantha and Hampta Pass). Each has trek days and difficulty, best months, a permit or booking note, and the nearest gateway town with the distance. Treks fly to the gateway's airport; ATMs are flagged as scarce.
-- 1,988 more real cities (GeoNames, with population) and 27,903 smaller towns from GeoNames' 1,000+ list. The smaller towns have no population figure, so they rank last in search and region lists. They were picked near the parks and treks first, then admin seats, then spread out on a grid, with each country capped at 11% so a few big countries do not swallow the pack.
+- 29,891 more places (about 50,000 in all). 399 are hand-written national parks, treks and natural sights (Grand Canyon, Yosemite, Everest Base Camp, Annapurna Circuit, Inca-trail style routes, Kilimanjaro, Torres del Paine, Tour du Mont Blanc and Indian Himalayan treks such as Kedarkantha and Hampta Pass). Each has trek days and difficulty, best months, a permit or booking note, and the nearest gateway town with the distance. Treks fly to the gateway's airport; ATMs are flagged as scarce.
+- 1,589 more real cities (GeoNames, with population) and 27,903 smaller towns from GeoNames' 1,000+ list. The smaller towns have no population figure, so they rank last in search and region lists. They were picked near the parks and treks first, then admin seats, then spread out on a grid, with each country capped at 11% so a few big countries do not swallow the pack.
 - Hand-made places always win a name lookup over generated towns ("Havelock" is still the Andaman island). Duplicates of hand-made places were skipped (Machu Picchu, Serengeti, Grand Canyon and others already exist).
 - Not yet measured on a phone: first start-up parses about 3 MB of text in the background. Please time it on a mid-range Android phone before release.
 - Known limits: park and trek coordinates are written from memory and can be a few kilometres off; dates, permits and fees change, so always check the official site; towns far from any airport have no flight option.

@@ -431,7 +431,7 @@ object Destinations {
     val worldRegions: List<String> by lazy { all.filter { !it.isIndia }.map { it.region }.distinct().sorted() }
 
     /** Builds every lookup table now (call off the main thread at start-up). */
-    fun warmUp(): Int = all.size + index.size + genIndex.size
+    fun warmUp(): Int = all.size + index.size + genIndex.size + TailStore.size
 
     // Lookup tables, built once: find() and search() run on every keystroke, over 20,000 places.
     private val lowName: Array<String> by lazy { Array(all.size) { all[it].name.lowercase() } }
@@ -457,7 +457,10 @@ object Destinations {
     fun inRegion(region: String): List<Destination> =
         (byRegion[region] ?: emptyList()).sortedWith(
             compareBy({ !it.hub }, { it.isGeneratedTown }, { if (it.isGeneratedTown) -it.pop else 0 }, { if (it.hub) "" else it.name }),
-        )
+        ) + (World.countries.firstOrNull { it.name == region && it.iso != "IN" }?.let { TailStore.inCountry(it.iso) } ?: emptyList())
+
+    /** Every place Packfare knows, including the small-town tail. */
+    val count: Int get() = all.size + TailStore.size
 
     fun hubsIn(region: String) = hubs.filter { it.region == region }
 
@@ -469,6 +472,8 @@ object Destinations {
             ?: baseIdx[q]
             ?: genIndex[q]
             ?: genBaseIdx[q]
+            ?: TailStore.findExact(q)
+            ?: TailStore.findBase(q)
             ?: hubs.firstOrNull { it.name.lowercase().contains(q) && q.length >= 4 }
             ?: hubs.firstOrNull { it.name.length >= 5 && q.contains(it.name.lowercase()) }
     }
@@ -482,14 +487,17 @@ object Destinations {
         for (i in list.indices) if (lowName[i].contains(q) || lowRegion[i].contains(q)) hits.add(list[i])
         val starts = HashSet<Destination>()
         for (d in hits) if (d.name.lowercase().startsWith(q)) starts.add(d)
-        return hits.sortedWith(
+        val core = hits.sortedWith(
             compareBy({ if (it in starts) 0 else 1 }, { !it.hub }, { it.isGeneratedTown }, { if (it.isGeneratedTown) -it.pop else 0 }, { it.name.length }),
         ).take(limit)
+        // The small-town tail fills what is left, after every other place with the same quality of match.
+        val tail = TailStore.search(q, limit)
+        return (core + tail).sortedBy { if (it.name.lowercase().startsWith(q)) 0 else 1 }.take(limit)
     }
 
     /** Hubs sorted by distance from a point, with km. */
     fun nearest(lat: Double, lon: Double, limit: Int = 5): List<Pair<Destination, Int>> =
-        all.map { it to FareEstimator.haversineKm(lat, lon, it.lat, it.lon).toInt() }
-            .sortedWith(compareBy({ it.second }, { it.first.isGeneratedTown }))
+        (all.map { it to FareEstimator.haversineKm(lat, lon, it.lat, it.lon).toInt() } + TailStore.nearest(lat, lon, limit))
+            .sortedWith(compareBy({ it.second }, { it.first.isGeneratedTown }, { it.first.bulk }))
             .take(limit)
 }

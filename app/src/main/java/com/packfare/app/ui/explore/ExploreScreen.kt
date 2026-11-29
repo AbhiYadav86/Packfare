@@ -312,7 +312,7 @@ fun ExploreScreen(
                     }
                 }
 
-                item { Header("Places by region (${Destinations.all.size} in all)") }
+                item { Header("Places by region (${Destinations.count} in all)") }
                 item {
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Destinations.regions.forEach { r ->

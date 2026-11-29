@@ -9,7 +9,8 @@ class V023Test {
 
     @Test fun packIsLargeAndTotalNearTwentyThousand() {
         assertTrue("pack ${pack.size}", pack.size in 19_000..21_500)
-        assertTrue("total ${Destinations.all.size}", Destinations.all.size in 48_000..52_000)
+        assertTrue("total ${Destinations.count}", Destinations.count in 98_000..102_000)
+        assertTrue("core ${Destinations.all.size}", Destinations.all.size in 21_500..22_500)
         assertTrue(pack.map { it.iso }.toSet().size >= 100)
     }
 

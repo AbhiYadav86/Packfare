@@ -141,7 +141,7 @@ class FareSearchViewModel(
         val a = from
         val b = to
         if (a == null || b == null) {
-            error = "Pick both places from the suggestions (Packfare knows ${Destinations.all.size} places)."
+            error = "Pick both places from the suggestions (Packfare knows ${Destinations.count} places)."
             return
         }
         if (a.name == b.name) {

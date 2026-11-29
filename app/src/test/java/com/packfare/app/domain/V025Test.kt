@@ -10,10 +10,10 @@ class V025Test {
     private fun d(n: String) = Destinations.find(n)!!
 
     @Test fun packTwoAddsAboutThirtyThousand() {
-        assertTrue("total ${Destinations.all.size}", Destinations.all.size in 49_000..51_500)
+        assertTrue("total ${Destinations.count}", Destinations.count in 98_000..102_000)
         assertTrue(spots.size in 380..420)
         assertTrue(spots.map { it.kind }.toSet() == setOf(PlaceKind.PARK, PlaceKind.TREK, PlaceKind.SIGHT))
-        assertTrue(Destinations.all.count { it.isGeneratedTown && it.pop == 0 } > 20_000)
+        assertTrue(TailStore.size in 75_000..80_000)
     }
 
     @Test fun famousParksAndTreksExistWithFacts() {
@@ -63,7 +63,7 @@ class V025Test {
         assertTrue(s.contains("Carry cash"))
         val p = PlaceBlurb.of(d("Yosemite National Park"))
         assertTrue(p.contains("national park") && !p.contains("days"))
-        val tail = Destinations.all.first { it.isGeneratedTown && it.pop == 0 }
+        val tail = TailStore.get(0)
         assertFalse(PlaceBlurb.of(tail).contains("about 0"))
     }
 
