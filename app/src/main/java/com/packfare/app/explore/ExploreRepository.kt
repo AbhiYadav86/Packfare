@@ -120,7 +120,10 @@ class ExploreRepository(
     /** Wikipedia's intro for a town the guide doesn't cover; cached like any place so it works offline later. */
     private suspend fun wikipediaInfo(title: String, d: Destination): PlaceInfo? {
         if (!d.bulk) return null
-        val (_, text) = runCatching { wikipedia.geoSummary(d.name, d.lat, d.lon) }.getOrNull() ?: return null
+        val lookup = runCatching { wikipedia.geoSummary(d.name, d.lat, d.lon) }
+        if (lookup.isFailure) return null // offline or rate-limited: try again next time, cache nothing
+        // A clean "no article" is cached too (as our own summary), so each phone asks Wikimedia at most once a month per town.
+        val text = lookup.getOrNull()?.second ?: PlaceBlurb.of(d)
         val entity = PlaceCacheEntity(title, text, d.lat, d.lon, "")
         dao.cachePlace(entity)
         return entity.toInfo(fromCache = false)

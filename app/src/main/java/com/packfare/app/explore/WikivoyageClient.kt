@@ -99,6 +99,7 @@ class WikivoyageClient(
     }
 
     private suspend fun get(vararg params: Pair<String, String>): JSONObject = withContext(Dispatchers.IO) {
+        if (System.currentTimeMillis() < pausedUntil) error("Wikimedia asked us to slow down; paused")
         val query = (params.toList() + ("format" to "json") + ("formatversion" to "2"))
             .joinToString("&") { (k, v) -> "$k=${URLEncoder.encode(v, "UTF-8")}" }
         val conn = URL("$baseUrl?$query").openConnection() as HttpURLConnection
@@ -107,7 +108,13 @@ class WikivoyageClient(
             conn.readTimeout = 15_000
             conn.setRequestProperty("User-Agent", userAgent)
             conn.setRequestProperty("Accept", "application/json")
-            if (conn.responseCode !in 200..299) error("Wikivoyage returned HTTP ${conn.responseCode}")
+            val code = conn.responseCode
+            if (code == 429 || code == 503) {
+                // Asked to slow down: stop calling for a while (Retry-After if given, else 10 minutes).
+                val wait = conn.getHeaderField("Retry-After")?.toLongOrNull()?.coerceIn(30L, 3_600L) ?: 600L
+                pausedUntil = System.currentTimeMillis() + wait * 1_000
+            }
+            if (code !in 200..299) error("Wikimedia returned HTTP $code")
             JSONObject(conn.inputStream.bufferedReader().use { it.readText() })
         } finally {
             conn.disconnect()
@@ -117,6 +124,10 @@ class WikivoyageClient(
     private fun stripHtml(s: String) = s.replace(Regex("<[^>]+>"), "").replace("&quot;", "\"").replace("&amp;", "&")
 
     companion object {
+        /** Shared by every client: set when Wikimedia answers 429/503, so the app backs off instead of retrying. */
+        @Volatile
+        var pausedUntil = 0L
+
         // TODO before release: put a real contact (website or support email) here, per Wikimedia's User-Agent policy.
         const val DEFAULT_USER_AGENT = "Packfare/0.3 (Android travel budget app; contact: packfare.app)"
 

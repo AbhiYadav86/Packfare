@@ -74,4 +74,17 @@ class V024Test {
         assertNull(WikipediaGeo.pick(emptyList(), "Lyon"))
         assertNull(WikipediaGeo.pick(listOf("Xi" to 5), "Xi"))
     }
+
+    @Test fun packTiersAreNeutralAndRailFollowsRegion() {
+        assertTrue(pack.all { it.tier == CostTier.MID })
+        val smallDe = pack.first { it.iso == "DE" && it.pop in 20_000..40_000 }
+        val smallUs = pack.first { it.iso == "US" && it.pop in 20_000..60_000 }
+        val bigUs = pack.first { it.iso == "US" && it.pop > 1_000_000 }
+        val kuwait = pack.first { it.iso == "KW" }
+        assertTrue(smallDe.rail)
+        assertFalse(smallUs.rail)
+        assertTrue(bigUs.rail)
+        assertFalse(kuwait.rail)
+        assertTrue(pack.count { it.rail } in 5_000..9_000)
+    }
 }

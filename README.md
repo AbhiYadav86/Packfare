@@ -4,6 +4,13 @@ An offline-first Android app for backpackers in India (Indian and international)
 suggested budget, tracks daily spending and cash, maps the route with fare estimates, splits costs
 with travel buddies, scans receipts and keeps travel documents in an encrypted vault.
 
+## v0.25 – Honest estimates and a lighter touch on Wikimedia
+
+- Price tier: all 18,200 pack towns are now neutral (the country's average level). Tested against the 693 hand-made places that have known tiers, a town's population predicted tier worse (41%) than always saying "average" (49%): tier follows how touristy a place is, not its size. Real tiers wait for a popularity signal (Wikipedia pageviews) in a later pack.
+- Rail: replaced the single 100,000-people rule with regional rules (for example no rail for small US and Brazilian towns, none in the Gulf, rail from about 20,000 people in much of Europe). On the hand-made sample these match 71% of the time, but that sample is mostly tourist hubs, so treat it as a guess; a missing train still leaves bus and taxi.
+- Airports: nearest likely-commercial airport; the same method picks the hand-chosen airport 84% of the time (88% within 40 km), usually a nearby alternative in the same metro area.
+- Wikimedia: a town with no Wikivoyage or Wikipedia article is remembered (as Packfare's own summary) for 30 days, so each phone asks at most once a month per town. If Wikimedia answers "slow down" (HTTP 429/503), the app stops calling for the time it asks (10 minutes by default). Offline or failed calls are never remembered as "no article".
+
 ## v0.24 – Islands and guide text for the 20k places
 
 - Every town now carries a landmass id (computed from the open `global-land-mask` dataset; straits under about 10 km count as connected because road ferries and bridges cross them). Between different landmasses Packfare offers flights only: no train, bus or taxi across open sea (Manila to Cebu, London to Lille). Hand-made places keep their old rules.
