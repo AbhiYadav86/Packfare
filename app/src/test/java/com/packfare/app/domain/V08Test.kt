@@ -11,7 +11,7 @@ class V08Test {
 
     @Test
     fun `about a thousand searchable places with unique names and known regions`() {
-        val all = Destinations.all.filter { it.isIndia }
+        val all = Destinations.all.filter { it.isIndia && !it.bulk }
         assertTrue(all.size in 950..1000)
         assertEquals(Destinations.all.size, Destinations.all.map { it.name.lowercase() }.toSet().size)
         assertEquals(all.size, all.map { it.name.lowercase() }.toSet().size)

@@ -32,6 +32,7 @@ class PackfareApp : Application() {
         )
         // Exchange rates for foreign trips: cached copy first, then a daily refresh when online.
         kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO).launch {
+            runCatching { com.packfare.app.domain.Destinations.warmUp() }
             runCatching { com.packfare.app.fx.FxClient.refresh(this@PackfareApp) }
         }
     }

@@ -108,7 +108,7 @@ class ExploreViewModel(private val repo: ExploreRepository, private val prefs: P
         if (themes.isEmpty()) return emptyList()
         val from = home
         return Destinations.all
-            .filter { d -> Themes.of(d).any { it in themes } }
+            .filter { d -> !d.bulk && Themes.of(d).any { it in themes } }
             .sortedBy { d -> from?.let { FareEstimator.haversineKm(it.lat, it.lon, d.lat, d.lon) } ?: 0.0 }
             .take(limit)
     }

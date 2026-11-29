@@ -4,6 +4,13 @@ An offline-first Android app for backpackers in India (Indian and international)
 suggested budget, tracks daily spending and cash, maps the route with fare estimates, splits costs
 with travel buddies, scans receipts and keeps travel documents in an encrypted vault.
 
+## v0.23 – 20,000 places (world pack 1)
+
+- Packfare now knows about 20,000 places: the hand-made guide plus an 18,200-town pack built from GeoNames (CC BY 4.0), each with a stable GeoNames ID. Twelve more countries were added (Belgium, Slovakia, Cyprus, Saudi Arabia, Kuwait, Bahrain, Israel, Kazakhstan, Kyrgyzstan, Azerbaijan, Bangladesh, Pakistan), 112 in all.
+- The pack is a plain-text resource (`app/src/main/resources/packfare/places_pack1.txt`, about 1 MB) parsed once in the background at start-up. Lookups and search use indexes, so typing stays fast.
+- Pack places rank by population, sit behind hand-made places in search, and stay off the plan map and theme picks. Airports are the nearest likely-commercial airport and are estimates; tiers come from town size, so costs are rough.
+- Not yet: popularity ranking from Wikipedia, natural parks and treks, off-grid gateway links, per-country packs, and Ukraine, Russia, Iran, Iraq and other places with travel warnings. Next packs will add 20–30k more each.
+
 ## v0.15 – Plan, activities and bookings inside every trip
 
 - No more "price varies": things to do without a guide price get an estimate from the kind of place, marked "est.".

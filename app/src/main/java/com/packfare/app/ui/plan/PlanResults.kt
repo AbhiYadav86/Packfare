@@ -270,7 +270,7 @@ private fun SuggestAgainCard(vm: PlanTripViewModel) {
 private fun PlanMap(vm: PlanTripViewModel) {
     val stopNames = vm.stops.map { it.destination.name }.toSet()
     val hubPins = remember(stopNames) {
-        Destinations.all.filter { it.name !in stopNames }.map { d ->
+        Destinations.all.filter { !it.bulk && it.name !in stopNames }.map { d ->
             MapPin(d.wikivoyage, d.lat, d.lon, PinColors.faded, label = d.name, radius = if (d.hub) 4.5f else 3f)
         }
     }

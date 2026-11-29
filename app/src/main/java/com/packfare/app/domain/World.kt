@@ -37,6 +37,9 @@ object World {
         "NP" to "Indians need no visa for Nepal; carry a passport or voter ID. Trekking areas need a TIMS card and local permits.",
     )
 
+    /** Country-wide entry note, if any (Bhutan fee, Nepal trekking permits). */
+    fun countryNote(iso: String): String? = COUNTRY_NOTES[iso]
+
     private val NOTES = mapOf(
         "Machu Picchu" to "Entry tickets are timed and sell out weeks ahead. Book before the train.",
         "Galapagos (Puerto Ayora)" to "National park fee is paid in cash on arrival, plus a transit card. Book boats and flights early.",

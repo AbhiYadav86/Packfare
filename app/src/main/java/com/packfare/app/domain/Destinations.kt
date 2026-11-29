@@ -118,6 +118,12 @@ data class Destination(
     val costFactor: Double = 1.0,
     /** Kilometres from the town centre to its airport, when known (world places). */
     val airportKm: Int? = null,
+    /** GeoNames ID: the stable identity of a place in the bundled world packs (0 for hand-made places). */
+    val geonameId: Long = 0,
+    /** Population, used only to rank places inside the big packs. */
+    val pop: Int = 0,
+    /** Comes from a generated world pack (thousands of towns): kept out of map pins and theme picks. */
+    val bulk: Boolean = false,
 ) {
     val isIndia: Boolean get() = iso == "IN"
     val baseline: DailyCosts get() = DailyCosts.forTier(tier, costFactor)
@@ -382,16 +388,37 @@ object Destinations {
         "M" to ILP_MANIPUR, "Z" to ILP_MIZORAM, "D" to LAKSHADWEEP,
     )
 
-    /** Every searchable place: the hubs first, then ~825 more towns and sights (about 1,000 in all). */
-    val all: List<Destination> by lazy { hubs + ExtraDestinations.parse(regionCodes, permitCodes) + World.places }
+    /** Every searchable place: hubs, hand-made towns and sights, then the generated world packs (about 20,000 in all). */
+    val all: List<Destination> by lazy { hubs + ExtraDestinations.parse(regionCodes, permitCodes) + World.places + WorldPack.places }
 
     val regions: List<String> get() = hubs.map { it.region }.distinct()
 
     /** Countries outside India that have bundled places, A–Z. */
     val worldRegions: List<String> by lazy { all.filter { !it.isIndia }.map { it.region }.distinct().sorted() }
 
-    /** Hubs first, then the other towns in that region, A–Z. */
-    fun inRegion(region: String) = all.filter { it.region == region }.sortedWith(compareBy({ !it.hub }, { if (it.hub) "" else it.name }))
+    /** Builds every lookup table now (call off the main thread at start-up). */
+    fun warmUp(): Int = all.size + index.size
+
+    // Lookup tables, built once: find() and search() run on every keystroke, over 20,000 places.
+    private val lowName: Array<String> by lazy { Array(all.size) { all[it].name.lowercase() } }
+    private val lowRegion: Array<String> by lazy { Array(all.size) { all[it].region.lowercase() } }
+    private val index: Map<String, Destination> by lazy {
+        val m = HashMap<String, Destination>(all.size * 2)
+        for (d in all) { m.putIfAbsent(d.name.lowercase(), d); m.putIfAbsent(d.wikivoyage.lowercase(), d) }
+        m
+    }
+    private val baseIndex: Map<String, Destination> by lazy {
+        val m = HashMap<String, Destination>(all.size * 2)
+        for (d in all) m.putIfAbsent(d.name.substringBefore(" (").lowercase(), d)
+        m
+    }
+    private val byRegion: Map<String, List<Destination>> by lazy { all.groupBy { it.region } }
+
+    /** Hubs first, then the other towns in that region: hand-made A–Z, then the big packs by population. */
+    fun inRegion(region: String): List<Destination> =
+        (byRegion[region] ?: emptyList()).sortedWith(
+            compareBy({ !it.hub }, { it.bulk }, { if (it.bulk) -it.pop else 0 }, { if (it.hub) "" else it.name }),
+        )
 
     fun hubsIn(region: String) = hubs.filter { it.region == region }
 
@@ -399,23 +426,29 @@ object Destinations {
     fun find(name: String): Destination? {
         val q = name.trim().lowercase()
         if (q.isEmpty()) return null
-        return all.firstOrNull { it.name.lowercase() == q || it.wikivoyage.lowercase() == q }
-            ?: all.firstOrNull { it.name.substringBefore(" (").lowercase() == q }
+        return index[q]
+            ?: baseIndex[q]
             ?: hubs.firstOrNull { it.name.lowercase().contains(q) && q.length >= 4 }
             ?: hubs.firstOrNull { it.name.length >= 5 && q.contains(it.name.lowercase()) }
     }
 
+    /** Matches by name or country, best first: names that start with the text, hubs, hand-made places, then bigger towns. */
     fun search(query: String, limit: Int = 8): List<Destination> {
         val q = query.trim().lowercase()
         if (q.isEmpty()) return emptyList()
-        return all.filter { it.name.lowercase().contains(q) || it.region.lowercase().contains(q) }
-            .sortedWith(compareBy({ if (it.name.lowercase().startsWith(q)) 0 else 1 }, { !it.hub }, { it.name.length }))
-            .take(limit)
+        val hits = ArrayList<Destination>()
+        val list = all
+        for (i in list.indices) if (lowName[i].contains(q) || lowRegion[i].contains(q)) hits.add(list[i])
+        val starts = HashSet<Destination>()
+        for (d in hits) if (d.name.lowercase().startsWith(q)) starts.add(d)
+        return hits.sortedWith(
+            compareBy({ if (it in starts) 0 else 1 }, { !it.hub }, { it.bulk }, { if (it.bulk) -it.pop else 0 }, { it.name.length }),
+        ).take(limit)
     }
 
     /** Hubs sorted by distance from a point, with km. */
     fun nearest(lat: Double, lon: Double, limit: Int = 5): List<Pair<Destination, Int>> =
         all.map { it to FareEstimator.haversineKm(lat, lon, it.lat, it.lon).toInt() }
-            .sortedBy { it.second }
+            .sortedWith(compareBy({ it.second }, { it.first.bulk }))
             .take(limit)
 }

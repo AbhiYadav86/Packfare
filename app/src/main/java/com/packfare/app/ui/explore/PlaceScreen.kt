@@ -232,7 +232,7 @@ private fun PlaceContent(
         ) { Text("Read the full guide on Wikivoyage") }
 
         Text(
-            "Guide text and prices from Wikivoyage and Wikipedia contributors, licensed CC BY-SA. " +
+            "Guide text and prices from Wikivoyage and Wikipedia contributors, licensed CC BY-SA. Town names and coordinates: GeoNames (geonames.org), CC BY 4.0. " +
                 (if (place.fromCache) "Saved on your phone " else "Updated ") +
                 DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(place.fetchedAt)) + ".",
             style = MaterialTheme.typography.labelSmall,

@@ -8,7 +8,7 @@ class V022Test {
     private fun d(name: String) = Destinations.find(name)!!
 
     @Test fun worldHasPlacesInManyCountries() {
-        val abroad = Destinations.all.filter { !it.isIndia }
+        val abroad = Destinations.all.filter { !it.isIndia && !it.bulk }
         assertTrue(abroad.size in 700..1100)
         assertTrue(abroad.map { it.iso }.toSet().size >= 90)
         listOf("Bangkok", "Tokyo", "Paris", "Dubai", "Kathmandu", "Bali (Ubud)").forEach { n ->

@@ -26,8 +26,8 @@ android {
         targetSdk = 35
         // Base version: change these two when you start a new version (e.g. 0.20).
         // GitHub builds add the run number: 0.21.<run>; local builds stay 0.21.0.
-        val baseVersionCode = 2200
-        val baseVersionName = "0.22"
+        val baseVersionCode = 2300
+        val baseVersionName = "0.23"
         val ciRun = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull()
         versionCode = baseVersionCode + (ciRun ?: 0)
         versionName = if (ciRun != null) "$baseVersionName.$ciRun" else "$baseVersionName.0"
