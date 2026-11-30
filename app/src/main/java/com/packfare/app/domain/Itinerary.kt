@@ -205,10 +205,19 @@ object ItineraryBuilder {
             val incoming = suggestion.legs.firstOrNull { it.to.name == name && it.kind != LegKind.RETURN }
                 ?.takeIf { i > 0 || it.kind == LegKind.OUTBOUND }
             val things = ideas[name].orEmpty()
+            val trek = if (s.stop.destination.kind == PlaceKind.TREK) TrekStages.of(name) else null
             for (n in 0 until s.stop.nights) {
                 // Two ideas a day; the arrival day is lighter if you've just travelled.
                 val perDay = if (n == 0 && incoming != null) 1 else 2
-                val picks = things.drop(if (incoming != null) maxOf(0, n * 2 - 1) else n * 2).take(perDay)
+                val stage = trek?.stages?.getOrNull(n)
+                val picks = if (stage != null) {
+                    listOf(ActivityIdea(
+                        name = "Day ${n + 1} on the trail: ${stage.route}",
+                        lowPaise = 0, highPaise = 0,
+                        note = "About ${stage.hours} h walking, ${if (stage.ascentM >= 0) "+" else ""}${stage.ascentM} m. Sleep: ${stage.overnight}.",
+                        source = IdeaSource.TYPICAL, estimated = false, detail = trek.reminder(),
+                    ))
+                } else things.drop(if (incoming != null) maxOf(0, n * 2 - 1) else n * 2).take(perDay)
                 out += ItineraryDay(
                     day = day,
                     date = startDate?.plusDays((day - 1).toLong()),

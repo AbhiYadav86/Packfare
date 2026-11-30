@@ -46,6 +46,9 @@ object PlaceBlurb {
             }
             s.note?.let { sb.append(" ").append(it.trimEnd('.')).append(".") }
         }
+        if (d.kind == PlaceKind.TREK) TrekStages.of(d.name)?.let {
+            sb.append(" Typical plan: ").append(it.stages.size).append(" days on the trail. ").append(it.reminder())
+        }
         airportLine(d, sb)
         if (d.fewAtms) sb.append(" Carry cash: cash machines are scarce on and near the route.")
         sb.append(" Prices, permits and opening times change: check the official site before you go.")

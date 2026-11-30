@@ -9,13 +9,16 @@ import org.junit.Test
 class V026Test {
     private val tail get() = (0 until TailStore.size).map { TailStore.get(it) }
 
-    @Test fun tailHoldsAboutSeventyEightThousandTowns() {
-        assertTrue(TailStore.size in 75_000..80_000)
+    @Test fun tailHoldsAboutOneHundredAndSeventeenThousandTowns() {
+        assertTrue("size ${TailStore.size}", TailStore.size in 110_000..125_000)
         val t = tail
-        assertTrue(t.all { it.isGeneratedTown && it.pop == 0 && !it.rail && it.tier == CostTier.MID })
-        assertTrue(t.all { World.country(it.iso) != null && it.region == it.country })
-        assertTrue(t.all { it.lat in -90.0..90.0 && it.lon in -180.0..180.0 && it.landmass != 0 })
-        assertTrue(t.map { it.iso }.toSet().size >= 100)
+        assertTrue("generated/tier", t.all { it.isGeneratedTown && it.tier == CostTier.MID })
+        val withIds = t.count { it.geonameId > 0 && it.pop > 0 }
+        assertTrue("ids+pop $withIds", withIds > 90_000)
+        assertTrue("country", t.all { World.country(it.iso) != null && it.region == it.country })
+        assertTrue("coords", t.all { it.lat in -90.0..90.0 && it.lon in -180.0..180.0 && it.landmass != 0 })
+        assertTrue("countries ${t.map { it.iso }.toSet().size}", t.map { it.iso }.toSet().size >= 100)
+        assertTrue("scores", t.any { it.score >= 90 } && t.all { it.score in 0..99 })
     }
 
     @Test fun namesAreUniqueAcrossTheWholeApp() {
@@ -59,8 +62,8 @@ class V026Test {
     @Test fun regionListsIncludeTheTail() {
         val list = Destinations.inRegion("Italy")
         assertTrue(list.size > 3_000)
-        assertTrue(list.any { !it.hub && it.isGeneratedTown && it.pop == 0 })
-        assertTrue(list.take(30).none { it.pop == 0 && it.isGeneratedTown })
+        assertTrue(list.any { !it.hub && it.isGeneratedTown })
+        assertTrue(list.take(30).none { it.isGeneratedTown && it.score == 0 })
     }
 
     @Test fun fareOptionsWorkForTailTowns() {

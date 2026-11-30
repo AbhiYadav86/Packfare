@@ -7,8 +7,8 @@ import kotlin.math.cos
  * as one [Destination] object each (that would cost tens of megabytes of memory). A [Destination] is
  * built only when a search, lookup or list actually needs it.
  *
- * File `/packfare/tail.txt`: first line `#count`, then `name|ISO|lat|lon|airport IATA|km to airport|landmass id`.
- * Tail towns have no population figure, no rail and no ATM flag; they always rank after other places.
+ * File `/packfare/tail.txt`: first line `#count`, then `name|ISO|lat|lon|airport IATA|km to airport|landmass id|GeoNames id|population|score|rail 0/1`.
+ * Tail towns rank after every other place with the same quality of match, best tourism score first.
  */
 internal object TailStore {
     private class Data(
@@ -19,10 +19,14 @@ internal object TailStore {
         val low: ByteArray,
         val lat: FloatArray,
         val lon: FloatArray,
-        val iso: ByteArray,
+        val iso: ShortArray,
         val iata: ShortArray,
         val km: ShortArray,
         val landmass: IntArray,
+        val gid: IntArray,
+        val pop: IntArray,
+        val score: ByteArray,
+        val rail: ByteArray,
         val isoTable: Array<String>,
         val iataTable: Array<String>,
         /** Town numbers sorted by lowercase name, for binary search. */
@@ -44,10 +48,14 @@ internal object TailStore {
         val lowOff = IntArray(n0 + 1)
         val lat = FloatArray(n0)
         val lon = FloatArray(n0)
-        val isoIdx = ByteArray(n0)
+        val isoIdx = ShortArray(n0)
         val iataIdx = ShortArray(n0)
         val km = ShortArray(n0)
         val lm = IntArray(n0)
+        val gid = IntArray(n0)
+        val popA = IntArray(n0)
+        val scoreA = ByteArray(n0)
+        val railA = ByteArray(n0)
         val nb = java.io.ByteArrayOutputStream(n0 * 14)
         val lb = java.io.ByteArrayOutputStream(n0 * 14)
         val isoTable = ArrayList<String>()
@@ -66,27 +74,31 @@ internal object TailStore {
             lb.write(p[0].lowercase().toByteArray(Charsets.UTF_8))
             lat[n] = la
             lon[n] = lo
-            isoIdx[n] = isoMap.getOrPut(p[1]) { isoTable.add(p[1]); isoTable.size - 1 }.toByte()
+            isoIdx[n] = isoMap.getOrPut(p[1]) { isoTable.add(p[1]); isoTable.size - 1 }.toShort()
             iataIdx[n] = iataMap.getOrPut(p[4]) { iataTable.add(p[4]); iataTable.size - 1 }.toShort()
             km[n] = (p[5].toIntOrNull() ?: -1).toShort()
             lm[n] = p[6].toIntOrNull() ?: 0
+            gid[n] = p.getOrElse(7) { "" }.toIntOrNull() ?: 0
+            popA[n] = p.getOrElse(8) { "" }.toIntOrNull() ?: 0
+            scoreA[n] = (p.getOrElse(9) { "" }.toIntOrNull() ?: 0).toByte()
+            railA[n] = if (p.getOrElse(10) { "0" } == "1") 1 else 0
             n++
         }
         nameOff[n] = nb.size()
         lowOff[n] = lb.size()
         val names = nb.toByteArray()
         val low = lb.toByteArray()
-        val d0 = Data(n, nameOff, names, lowOff, low, lat, lon, isoIdx, iataIdx, km, lm, isoTable.toTypedArray(), iataTable.toTypedArray(), IntArray(0), emptyMap())
+        val d0 = Data(n, nameOff, names, lowOff, low, lat, lon, isoIdx, iataIdx, km, lm, gid, popA, scoreA, railA, isoTable.toTypedArray(), iataTable.toTypedArray(), IntArray(0), emptyMap())
         val order = (0 until n).sortedWith { a, b -> cmp(d0, a, b) }.toIntArray()
         val byIso = HashMap<String, IntArray>()
         val groups = HashMap<String, ArrayList<Int>>()
         for (i in order) groups.getOrPut(d0.isoTable[d0.iso[i].toInt()]) { ArrayList() }.add(i)
-        for ((k, v) in groups) byIso[k] = v.toIntArray()
-        return Data(n, nameOff, names, lowOff, low, lat, lon, isoIdx, iataIdx, km, lm, d0.isoTable, d0.iataTable, order, byIso)
+        for ((k, v) in groups) byIso[k] = v.sortedByDescending { scoreA[it].toInt() }.toIntArray()
+        return Data(n, nameOff, names, lowOff, low, lat, lon, isoIdx, iataIdx, km, lm, gid, popA, scoreA, railA, d0.isoTable, d0.iataTable, order, byIso)
     }
 
-    private fun empty() = Data(0, IntArray(1), ByteArray(0), IntArray(1), ByteArray(0), FloatArray(0), FloatArray(0), ByteArray(0),
-        ShortArray(0), ShortArray(0), IntArray(0), emptyArray(), arrayOf(""), IntArray(0), emptyMap())
+    private fun empty() = Data(0, IntArray(1), ByteArray(0), IntArray(1), ByteArray(0), FloatArray(0), FloatArray(0), ShortArray(0),
+        ShortArray(0), ShortArray(0), IntArray(0), IntArray(0), IntArray(0), ByteArray(0), ByteArray(0), emptyArray(), arrayOf(""), IntArray(0), emptyMap())
 
     private fun cmp(d: Data, a: Int, b: Int): Int {
         var i = d.lowOff[a]
@@ -130,7 +142,7 @@ internal object TailStore {
             lat = d.lat[i].toDouble(),
             lon = d.lon[i].toDouble(),
             tier = CostTier.MID,
-            rail = false,
+            rail = d.rail[i].toInt() == 1,
             airport = d.iataTable[d.iata[i].toInt()].ifEmpty { null },
             hub = false,
             iso = c.iso,
@@ -139,6 +151,9 @@ internal object TailStore {
             airportKm = if (k >= 0) k else null,
             bulk = true,
             landmass = d.landmass[i],
+            geonameId = d.gid[i].toLong(),
+            pop = d.pop[i],
+            score = d.score[i].toInt(),
             permitNote = World.countryNote(c.iso),
         )
     }
@@ -178,23 +193,29 @@ internal object TailStore {
         return get(i)
     }
 
-    /** Up to [limit] towns whose name contains [lower]; names that start with it come first. */
+    /** Up to [limit] towns whose name contains [lower]: names that start with it first, then best tourism score. */
     fun search(lower: String, limit: Int): List<Destination> {
         val d = data
         if (d.n == 0 || lower.isEmpty()) return emptyList()
         val q = lower.toByteArray(Charsets.UTF_8)
-        val starts = ArrayList<Int>()
-        val inside = ArrayList<Int>()
+        // Keep only the best [limit] matches while scanning; the head of the queue is the current worst.
+        val cmp = Comparator<Int> { a, b -> rank(d, b, q).compareTo(rank(d, a, q)) }
+        val best = java.util.PriorityQueue<Int>(limit + 1, cmp)
         for (i in 0 until d.n) {
-            val s = d.lowOff[i]
-            val e = d.lowOff[i + 1]
-            val at = indexOf(d.low, s, e, q)
-            if (at == s) { if (starts.size < limit) starts.add(i) } else if (at > s && starts.size + inside.size < limit * 4) inside.add(i)
-            if (starts.size >= limit && inside.size >= limit * 3) break
+            if (indexOf(d.low, d.lowOff[i], d.lowOff[i + 1], q) < 0) continue
+            best.add(i)
+            if (best.size > limit) best.poll()
         }
-        starts.sortBy { d.lowOff[it + 1] - d.lowOff[it] }
-        inside.sortBy { d.lowOff[it + 1] - d.lowOff[it] }
-        return (starts + inside).take(limit).map { get(it) }
+        return best.sortedBy { rank(d, it, q) }.map { get(it) }
+    }
+
+    /** Smaller is better: starts-with first, then higher score, then shorter name. */
+    private fun rank(d: Data, i: Int, q: ByteArray): Long {
+        val s = d.lowOff[i]
+        var starts = d.lowOff[i + 1] - s >= q.size
+        if (starts) for (k in q.indices) if (d.low[s + k] != q[k]) { starts = false; break }
+        val len = (d.lowOff[i + 1] - s).toLong()
+        return (if (starts) 0L else 1L shl 40) + ((99 - d.score[i].toInt()).toLong() shl 20) + len
     }
 
     private fun indexOf(h: ByteArray, s: Int, e: Int, q: ByteArray): Int {

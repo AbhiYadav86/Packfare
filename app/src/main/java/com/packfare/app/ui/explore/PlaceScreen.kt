@@ -56,6 +56,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.packfare.app.domain.DailyCosts
 import com.packfare.app.domain.Money
+import com.packfare.app.domain.TrekStages
 import com.packfare.app.domain.TravelStyle
 import com.packfare.app.domain.Destinations
 import com.packfare.app.explore.PlaceInfo
@@ -186,6 +187,20 @@ private fun PlaceContent(
                         Text("Before you go", style = MaterialTheme.typography.titleSmall)
                         if (local.fewAtms) Text("💵 ATMs are scarce or unreliable here. Carry enough cash for your whole stay.")
                         local.permitNote?.let { Text("📜 $it") }
+                    }
+                }
+            }
+        }
+
+        place.local?.let { local ->
+            TrekStages.of(local.name)?.let { plan ->
+                Card(Modifier.fillMaxWidth()) {
+                    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Text("Day by day (typical)", style = MaterialTheme.typography.titleSmall)
+                        plan.stages.forEachIndexed { i, st ->
+                            Text("Day ${i + 1}: ${st.route} · ${st.hours} h · sleep ${st.overnight}", style = MaterialTheme.typography.bodySmall)
+                        }
+                        Text("📜 ${plan.reminder()}", style = MaterialTheme.typography.bodySmall)
                     }
                 }
             }

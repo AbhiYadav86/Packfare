@@ -9,8 +9,8 @@ class V023Test {
 
     @Test fun packIsLargeAndTotalNearTwentyThousand() {
         assertTrue("pack ${pack.size}", pack.size in 19_000..21_500)
-        assertTrue("total ${Destinations.count}", Destinations.count in 98_000..102_000)
-        assertTrue("core ${Destinations.all.size}", Destinations.all.size in 21_500..22_500)
+        assertTrue("total ${Destinations.count}", Destinations.count in 138_000..142_000)
+        assertTrue("core ${Destinations.all.size}", Destinations.all.size in 22_000..23_000)
         assertTrue(pack.map { it.iso }.toSet().size >= 100)
     }
 
@@ -86,7 +86,7 @@ class V023Test {
         val list = Destinations.inRegion(region)
         assertTrue(list.size > 500)
         val firstBulk = list.first { it.isGeneratedTown }
-        assertTrue(list.filter { it.isGeneratedTown }.zipWithNext().all { (x, y) -> x.pop >= y.pop })
-        assertTrue(firstBulk.pop > 1_000_000)
+        assertTrue(list.filter { it.isGeneratedTown && it.score > 0 }.take(300).zipWithNext().all { (x, y) -> x.score >= y.score })
+        assertTrue(firstBulk.pop > 100_000)
     }
 }

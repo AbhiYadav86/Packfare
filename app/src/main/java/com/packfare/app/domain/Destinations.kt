@@ -145,6 +145,8 @@ data class Destination(
     val kind: PlaceKind = PlaceKind.TOWN,
     /** Extra facts for parks, treks and sights (null for ordinary towns). */
     val spot: SpotInfo? = null,
+    /** 0-99: how much this place looks like a place travellers go to (see README), used to rank search and lists. */
+    val score: Int = 0,
 ) {
     /** One of the thousands of generated towns (as opposed to hand-made places, parks and treks). */
     val isGeneratedTown: Boolean get() = bulk && kind == PlaceKind.TOWN
@@ -456,7 +458,7 @@ object Destinations {
     /** Hubs first, then the other towns in that region: hand-made A–Z, then the big packs by population. */
     fun inRegion(region: String): List<Destination> =
         (byRegion[region] ?: emptyList()).sortedWith(
-            compareBy({ !it.hub }, { it.isGeneratedTown }, { if (it.isGeneratedTown) -it.pop else 0 }, { if (it.hub) "" else it.name }),
+            compareBy({ !it.hub }, { it.isGeneratedTown }, { if (it.isGeneratedTown) -it.score else 0 }, { if (it.isGeneratedTown) -it.pop else 0 }, { if (it.hub) "" else it.name }),
         ) + (World.countries.firstOrNull { it.name == region && it.iso != "IN" }?.let { TailStore.inCountry(it.iso) } ?: emptyList())
 
     /** Every place Packfare knows, including the small-town tail. */
@@ -488,7 +490,7 @@ object Destinations {
         val starts = HashSet<Destination>()
         for (d in hits) if (d.name.lowercase().startsWith(q)) starts.add(d)
         val core = hits.sortedWith(
-            compareBy({ if (it in starts) 0 else 1 }, { !it.hub }, { it.isGeneratedTown }, { if (it.isGeneratedTown) -it.pop else 0 }, { it.name.length }),
+            compareBy({ if (it in starts) 0 else 1 }, { !it.hub }, { it.isGeneratedTown }, { if (it.isGeneratedTown) -it.score else 0 }, { if (it.isGeneratedTown) -it.pop else 0 }, { it.name.length }),
         ).take(limit)
         // The small-town tail fills what is left, after every other place with the same quality of match.
         val tail = TailStore.search(q, limit)

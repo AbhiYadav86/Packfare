@@ -4,6 +4,16 @@ An offline-first Android app for backpackers in India (Indian and international)
 suggested budget, tracks daily spending and cash, maps the route with fare estimates, splits costs
 with travel buddies, scans receipts and keeps travel documents in an encrypted vault.
 
+## v0.28 – Pack 4: about 140,000 places, tourism ranking, trek plans
+
+- **39,762 more towns** (pack 4), taking the total to 139,680 places. Source: GeoNames via the `all-the-cities` package (CC BY 4.0, credited on each place page). This is every populated place the free data has at the sizes we use, so the 50,000 target was not reachable without a new source; the next jump needs a different dataset.
+- **Real populations and GeoNames IDs** for the generated towns, and rail access recomputed from regional population rules.
+- **Tourism score (0-99)** ranks search and lists. It is a modelled estimate (gradient boosting on population, region, coast, airport, island and similar), not Wikipedia page views, which the build machine could not reach. It scores 0.96 AUC at telling hand-made tourist places from other towns (population alone: 0.90). It does not predict price level (0.49, no better than always guessing mid-range), so generated towns stay in the Mid tier.
+- **33 new countries** (146 in total) with currencies, fallback rates and visa data.
+- **Trek plans:** 34 well-known treks (Everest Base Camp, Annapurna, Kilimanjaro, Tour du Mont Blanc, Milford and others) show a typical day-by-day route with hours, ascent and where to sleep, plus a "book permits N ahead" reminder. Itineraries use those stages as the days of a trek stop. Times are typical, from memory; check them before you go.
+- **Database decision:** the whole set loads in about 0.9 s and 17 MB on a desktop JVM, so SQLite is not needed yet. Revisit if phone start-up is slow.
+- Tests: 134 pass.
+
 ## v0.27 – Pack 3: about 100,000 places
 
 - 50,000 more small towns, bringing Packfare to 99,918 places: the 22,015 places with full data, plus a 77,903-town "tail" of small GeoNames towns (1,000+ people, no population figure). Search, lookup, nearest-place and country lists all reach the tail; it always ranks after every other match.

@@ -13,7 +13,7 @@ object Currencies {
 
     /** Approximate rupees per 1 unit. Only a fallback; always shown with "≈". */
     private val FALLBACK: Map<String, Double> = mapOf(
-        "INR" to 1.0, "SAR" to 23.5, "KWD" to 287.0, "BHD" to 233.0, "ILS" to 26.0, "KZT" to 0.17, "KGS" to 1.0, "AZN" to 51.7, "BDT" to 0.72, "PKR" to 0.31, "USD" to 88.0, "EUR" to 102.0, "GBP" to 117.0, "AED" to 24.0, "SGD" to 68.0, "THB" to 2.7,
+        "INR" to 1.0, "MNT" to 0.025, "DZD" to 0.66, "MKD" to 1.65, "PYG" to 0.0114, "NGN" to 0.058, "XOF" to 0.155, "TJS" to 8.1, "MDL" to 5.1, "PGK" to 21.5, "AOA" to 0.097, "MWK" to 0.05, "MZN" to 1.38, "CVE" to 0.92, "WST" to 31.0, "SZL" to 5.0, "TTD" to 13.0, "GYD" to 0.42, "SRD" to 2.4, "LSL" to 5.0, "BBD" to 44.0, "XCD" to 32.6, "BND" to 68.0, "GMD" to 1.25, "SAR" to 23.5, "KWD" to 287.0, "BHD" to 233.0, "ILS" to 26.0, "KZT" to 0.17, "KGS" to 1.0, "AZN" to 51.7, "BDT" to 0.72, "PKR" to 0.31, "USD" to 88.0, "EUR" to 102.0, "GBP" to 117.0, "AED" to 24.0, "SGD" to 68.0, "THB" to 2.7,
         "VND" to 0.0034, "KHR" to 0.022, "LAK" to 0.004, "MYR" to 21.0, "IDR" to 0.0053, "PHP" to 1.52,
         "JPY" to 0.58, "KRW" to 0.062, "CNY" to 12.4, "HKD" to 11.3, "TWD" to 2.85, "NPR" to 0.625, "BTN" to 1.0,
         "LKR" to 0.29, "MVR" to 5.7, "OMR" to 229.0, "JOD" to 124.0, "QAR" to 24.0, "TRY" to 2.1, "EGP" to 1.8,

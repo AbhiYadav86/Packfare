@@ -74,6 +74,7 @@ object WorldPack {
             landmass = p[10].toIntOrNull() ?: 0,
             kind = kind,
             spot = spot,
+            score = p.getOrElse(18) { "" }.toIntOrNull() ?: 0,
             permitNote = spot?.note ?: World.countryNote(c.iso),
         )
     }

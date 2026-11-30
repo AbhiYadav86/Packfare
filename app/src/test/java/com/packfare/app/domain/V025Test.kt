@@ -10,10 +10,10 @@ class V025Test {
     private fun d(n: String) = Destinations.find(n)!!
 
     @Test fun packTwoAddsAboutThirtyThousand() {
-        assertTrue("total ${Destinations.count}", Destinations.count in 98_000..102_000)
+        assertTrue("total ${Destinations.count}", Destinations.count in 138_000..142_000)
         assertTrue(spots.size in 380..420)
         assertTrue(spots.map { it.kind }.toSet() == setOf(PlaceKind.PARK, PlaceKind.TREK, PlaceKind.SIGHT))
-        assertTrue(TailStore.size in 75_000..80_000)
+        assertTrue(TailStore.size in 110_000..125_000)
     }
 
     @Test fun famousParksAndTreksExistWithFacts() {
