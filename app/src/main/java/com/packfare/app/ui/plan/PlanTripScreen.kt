@@ -130,7 +130,7 @@ private fun SearchPage(vm: PlanTripViewModel, onBack: () -> Unit) {
                     fontWeight = FontWeight.Bold,
                 )
                 Text(
-                    "Budget trips across India · fares, stays and day plans in one place",
+                    "Budget trips across India and the world · fares, stays and day plans in one place",
                     color = Color.White.copy(alpha = 0.85f),
                     style = MaterialTheme.typography.bodySmall,
                 )

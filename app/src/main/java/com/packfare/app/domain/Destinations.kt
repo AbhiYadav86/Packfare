@@ -20,6 +20,8 @@ data class DailyCosts(
     val midRoomPaise: Long? = null,
     /** Live median for 4★-ish rooms (per room per night), if known. */
     val upscaleRoomPaise: Long? = null,
+    /** Country price level vs India (1.0). Scales the room tables; the four daily figures are already scaled. */
+    val factor: Double = 1.0,
 ) {
     val totalPaise: Long get() = stayPaise + foodPaise + localTransportPaise + activitiesPaise
 
@@ -37,23 +39,30 @@ data class DailyCosts(
             localTransportPaise = (localTransportPaise * style.local).toLong(),
             activitiesPaise = (activitiesPaise * style.activities).toLong(),
             tier = tier,
+            factor = factor,
         )
     }
 
     /** Price of one hotel room per night for a style (paise). */
     fun roomPaise(style: TravelStyle): Long = when (style) {
         TravelStyle.BACKPACKER -> stayPaise * 2
-        TravelStyle.FLASHPACKER -> budgetRoom(tier)
-        TravelStyle.COMFORT -> midRoomPaise ?: midRoom(tier)
-        TravelStyle.PREMIUM -> upscaleRoomPaise ?: upscaleRoom(tier)
+        TravelStyle.FLASHPACKER -> (budgetRoom(tier) * factor).toLong()
+        TravelStyle.COMFORT -> midRoomPaise ?: (midRoom(tier) * factor).toLong()
+        TravelStyle.PREMIUM -> upscaleRoomPaise ?: (upscaleRoom(tier) * factor).toLong()
     }
 
     companion object {
         /** Baseline backpacker costs per tier (₹ dorm / 3 meals / local travel / sights). Estimates, 2026. */
-        fun forTier(tier: CostTier): DailyCosts = when (tier) {
-            CostTier.LOW -> DailyCosts(40_000, 45_000, 15_000, 15_000, CostTier.LOW)    // ≈ ₹1,150/day
-            CostTier.MID -> DailyCosts(55_000, 55_000, 20_000, 25_000, CostTier.MID)    // ≈ ₹1,550/day
-            CostTier.HIGH -> DailyCosts(80_000, 70_000, 30_000, 35_000, CostTier.HIGH)  // ≈ ₹2,150/day
+        fun forTier(tier: CostTier, factor: Double = 1.0): DailyCosts {
+            val b = when (tier) {
+                CostTier.LOW -> DailyCosts(40_000, 45_000, 15_000, 15_000, CostTier.LOW)    // ≈ ₹1,150/day
+                CostTier.MID -> DailyCosts(55_000, 55_000, 20_000, 25_000, CostTier.MID)    // ≈ ₹1,550/day
+                CostTier.HIGH -> DailyCosts(80_000, 70_000, 30_000, 35_000, CostTier.HIGH)  // ≈ ₹2,150/day
+            }
+            if (factor == 1.0) return b
+            fun f(x: Long) = (x * factor / 1000).toLong() * 1000
+            return b.copy(stayPaise = f(b.stayPaise), foodPaise = f(b.foodPaise), localTransportPaise = f(b.localTransportPaise),
+                activitiesPaise = f(b.activitiesPaise), factor = factor)
         }
 
         /** 1–2★ private room per night (₹1,200 / 1,800 / 2,800). */
@@ -101,8 +110,17 @@ data class Destination(
     val airport: String? = null,
     /** Hand-tuned backpacker hub (themes, itinerary builder). False for the 800+ extra searchable towns. */
     val hub: Boolean = true,
+    /** ISO 3166 country code; "IN" for every Indian place. */
+    val iso: String = "IN",
+    /** Country name, used for booking searches and the visa card. */
+    val country: String = "India",
+    /** Country price level vs India (1.0 = India). */
+    val costFactor: Double = 1.0,
+    /** Kilometres from the town centre to its airport, when known (world places). */
+    val airportKm: Int? = null,
 ) {
-    val baseline: DailyCosts get() = DailyCosts.forTier(tier)
+    val isIndia: Boolean get() = iso == "IN"
+    val baseline: DailyCosts get() = DailyCosts.forTier(tier, costFactor)
 
     /** Own or nearest airport within reach (IATA), e.g. Kullu -> KUU. */
     val nearestAirport: String? get() = FlightPlanner.candidatesFor(this).firstOrNull()?.code
@@ -365,9 +383,12 @@ object Destinations {
     )
 
     /** Every searchable place: the hubs first, then ~825 more towns and sights (about 1,000 in all). */
-    val all: List<Destination> by lazy { hubs + ExtraDestinations.parse(regionCodes, permitCodes) }
+    val all: List<Destination> by lazy { hubs + ExtraDestinations.parse(regionCodes, permitCodes) + World.places }
 
     val regions: List<String> get() = hubs.map { it.region }.distinct()
+
+    /** Countries outside India that have bundled places, A–Z. */
+    val worldRegions: List<String> by lazy { all.filter { !it.isIndia }.map { it.region }.distinct().sorted() }
 
     /** Hubs first, then the other towns in that region, A–Z. */
     fun inRegion(region: String) = all.filter { it.region == region }.sortedWith(compareBy({ !it.hub }, { if (it.hub) "" else it.name }))

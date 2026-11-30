@@ -149,6 +149,7 @@ object FareEstimator {
         // Places added by name only (no coordinates) can't be estimated.
         if (listOf(from.lat, from.lon, to.lat, to.lon).any { it.isNaN() }) return emptyList()
         if (from.name == to.name) return emptyList()
+        if (!from.isIndia || !to.isIndia) return GlobalFares.options(from, to)
         val straight = haversineKm(from.lat, from.lon, to.lat, to.lon)
         val hills = from.hills || to.hills
         // Mountain roads wind: short hill hops are much longer than the straight line.

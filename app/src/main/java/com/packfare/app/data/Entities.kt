@@ -30,6 +30,8 @@ data class TripEntity(
     val bookings: String? = null,
     /** The "have you already booked anything?" question has been answered (or skipped). */
     val bookingsAsked: Boolean = false,
+    /** When you reach the first stop: minutes after midnight, null = not set. Drives the arrival-day plan. */
+    val arrivalMinute: Int? = null,
 ) {
     val isEvent: Boolean get() = kind == KIND_EVENT
 

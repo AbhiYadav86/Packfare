@@ -69,3 +69,26 @@ data class BudgetAfterBookings(
         )
     }
 }
+
+/** What's left once bookings, bills and the activities you still plan to do are counted. */
+data class PlanBudget(
+    val after: BudgetAfterBookings,
+    /** Activities added but not yet done, for the whole group. */
+    val activitiesPaise: Long,
+) {
+    val leftPaise: Long get() = after.leftPaise - activitiesPaise
+
+    companion object {
+        /** [activities] = (cost per person, done). Done ones are assumed logged as bills, so they aren't counted twice. */
+        fun compute(
+            budgetPaise: Long,
+            spentPaise: Long,
+            items: List<BookingItem>,
+            activities: List<Pair<Long, Boolean>>,
+            people: Int,
+        ) = PlanBudget(
+            BudgetAfterBookings.compute(budgetPaise, spentPaise, items),
+            activities.filter { !it.second }.sumOf { it.first } * people.coerceAtLeast(1),
+        )
+    }
+}

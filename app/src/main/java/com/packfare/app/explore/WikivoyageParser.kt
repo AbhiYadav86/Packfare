@@ -112,7 +112,7 @@ object WikivoyageParser {
                 else -> amounts.min()
             }
             val high = amounts.maxOrNull()?.takeIf { low != null && it > low }
-            ActivityIdea(name, low, high, guideNote(f), IdeaSource.GUIDE)
+            ActivityIdea(name, low, high, guideNote(f), IdeaSource.GUIDE, detail = guideDetail(f))
         }.distinctBy { it.name }.take(max)
 
     /** A short description from the listing ("content"/"description") plus opening hours, for the activity row. */
@@ -122,6 +122,20 @@ object WikivoyageParser {
         val short = if (text.length <= 150) text else text.take(150).substringBeforeLast(' ') + "…"
         val hours = plain(f["hours"].orEmpty()).take(60)
         return listOf(short, if (hours.isNotBlank()) "Hours: $hours" else "").filter { it.isNotBlank() }.joinToString(" ")
+    }
+
+    /** The fuller write-up for the popup: description, where it is, when it's open and what entry costs. */
+    internal fun guideDetail(f: Map<String, String>): String {
+        fun plain(raw: String) = cleanName(raw).replace(Regex("""\{\{[^}]*}}"""), "").replace(Regex("\\s+"), " ").trim()
+        val text = plain(f["content"] ?: f["description"] ?: "").let { if (it.length <= 700) it else it.take(700).substringBeforeLast(' ') + "…" }
+        val lines = listOf(
+            text,
+            plain(f["address"].orEmpty()).takeIf { it.isNotBlank() }?.let { "Where: ${it.take(120)}" }.orEmpty(),
+            plain(f["directions"].orEmpty()).takeIf { it.isNotBlank() }?.let { "Getting there: ${it.take(160)}" }.orEmpty(),
+            plain(f["hours"].orEmpty()).takeIf { it.isNotBlank() }?.let { "Open: ${it.take(80)}" }.orEmpty(),
+            plain(f["price"].orEmpty()).takeIf { it.isNotBlank() }?.let { "Entry: ${it.take(120)}" }.orEmpty(),
+        )
+        return lines.filter { it.isNotBlank() }.joinToString("\n\n")
     }
 
     /** Every rupee amount in a price string, in paise ("₹50-100" gives 50 and 100). */

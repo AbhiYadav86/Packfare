@@ -320,6 +320,14 @@ fun ExploreScreen(
                         }
                     }
                 }
+                item { Header("🌍 Around the world") }
+                item {
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Destinations.worldRegions.forEach { r ->
+                            FilterChip(selected = region == r, onClick = { region = r }, label = { Text(r) })
+                        }
+                    }
+                }
                 val (hubs, towns) = Destinations.inRegion(region).partition { it.hub }
                 items(hubs, key = { "hub-${it.name}" }) { d ->
                     DestinationRow(d, vm.home, vm.style, vm.travelPref, onClick = { onOpenPlace(d.wikivoyage) })

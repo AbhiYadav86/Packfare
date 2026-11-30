@@ -11,6 +11,7 @@ import com.packfare.app.receipt.ReceiptScanner
 import com.packfare.app.receipt.ReceiptStorage
 import com.packfare.app.vault.Vault
 import com.packfare.app.util.Prefs
+import kotlinx.coroutines.launch
 import org.maplibre.android.MapLibre
 
 /**
@@ -23,6 +24,16 @@ class PackfareApp : Application() {
         super.onCreate()
         // Must run before any MapView is created.
         MapLibre.getInstance(this)
+        com.packfare.app.fares.Affiliate.configure(
+            BuildConfig.TRAVELPAYOUTS_MARKER,
+            BuildConfig.TP_PROMO_12GO,
+            BuildConfig.TP_PROMO_AGODA,
+            BuildConfig.TP_PROMO_BOOKING,
+        )
+        // Exchange rates for foreign trips: cached copy first, then a daily refresh when online.
+        kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO).launch {
+            runCatching { com.packfare.app.fx.FxClient.refresh(this@PackfareApp) }
+        }
     }
 
     private val db: AppDatabase by lazy { AppDatabase.create(this) }

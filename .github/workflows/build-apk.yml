@@ -31,11 +31,17 @@ jobs:
         env:
           TP_TOKEN: ${{ secrets.TRAVELPAYOUTS_TOKEN }}
           TP_MARKER: ${{ secrets.TRAVELPAYOUTS_MARKER }}
+          TP_12GO: ${{ secrets.TRAVELPAYOUTS_PROMO_12GO }}
+          TP_AGODA: ${{ secrets.TRAVELPAYOUTS_PROMO_AGODA }}
+          TP_BOOKING: ${{ secrets.TRAVELPAYOUTS_PROMO_BOOKING }}
         run: |
           {
             echo "sdk.dir=$ANDROID_HOME"
             [ -n "$TP_TOKEN" ] && echo "travelpayouts.token=$TP_TOKEN"
             [ -n "$TP_MARKER" ] && echo "travelpayouts.marker=$TP_MARKER"
+            [ -n "$TP_12GO" ] && echo "travelpayouts.promo12go=$TP_12GO"
+            [ -n "$TP_AGODA" ] && echo "travelpayouts.promoAgoda=$TP_AGODA"
+            [ -n "$TP_BOOKING" ] && echo "travelpayouts.promoBooking=$TP_BOOKING"
           } > local.properties
           true
 
@@ -49,6 +55,15 @@ jobs:
         run: |
           set -o pipefail
           ./gradlew :app:testDebugUnitTest --no-daemon --console=plain 2>&1 | tee -a build.log
+
+      - name: Size report
+        run: |
+          {
+            echo '### APK size'
+            echo '```'
+            python3 tools/apk_size_report.py app/build/outputs/apk/debug/app-debug.apk
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Show errors
         if: failure()

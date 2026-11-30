@@ -166,7 +166,7 @@ object BookingLinks {
     /** 12go.asia/en/travel/new-delhi/manali?date=2026-11-20 (opens their search for the route). */
     fun twelveGo(from: Destination, to: Destination, date: LocalDate): String {
         fun name(d: Destination) = TWELVE_GO_NAMES[d.name] ?: slug(d.name)
-        return "https://12go.asia/en/travel/${name(from)}/${name(to)}?date=$date&people=1"
+        return Affiliate.wrap(Affiliate.Program.TWELVE_GO, "https://12go.asia/en/travel/${name(from)}/${name(to)}?date=$date&people=1")
     }
 
     /**
@@ -174,7 +174,10 @@ object BookingLinks {
      * first (it sells Indian train and bus tickets with a PDF voucher, no Indian phone number needed).
      */
     fun groundLinks(mode: TransportMode, from: Destination, to: Destination, date: LocalDate, foreignVisitor: Boolean): List<Pair<String, String>> {
-        val local = when (mode) {
+        val abroad = !from.isIndia || !to.isIndia
+        val local = if (abroad) {
+            "Search" to google("${if (mode in TransportMode.TRAIN_CLASSES) "train" else "bus"} from ${from.name} to ${to.name} ${date.format(human)}")
+        } else when (mode) {
             TransportMode.TRAIN_SLEEPER, TransportMode.TRAIN_AC, TransportMode.TRAIN_2AC, TransportMode.TRAIN_1AC -> "IRCTC" to IRCTC
             TransportMode.BUS_STATE, TransportMode.BUS_AC_SLEEPER -> "redBus" to redBus(from.name, to.name)
             TransportMode.FERRY -> "Ferry times" to google("ferry ${from.name} to ${to.name}")
@@ -184,13 +187,17 @@ object BookingLinks {
         val offersTwelveGo = mode in TransportMode.TRAIN_CLASSES || mode in setOf(TransportMode.BUS_AC_SLEEPER, TransportMode.TRAIN_SLEEPER, TransportMode.BUS_STATE)
         return when {
             !offersTwelveGo -> listOf(local)
-            foreignVisitor -> listOf(twelve, local)
+            foreignVisitor || abroad -> listOf(twelve, local)
             else -> listOf(local, twelve)
         }
     }
 
     /** Outstation taxi sites (they open the site; enter the route there) and a search for local operators. */
-    fun taxiLinks(from: Destination, to: Destination, date: LocalDate): List<Pair<String, String>> = listOf(
+    fun taxiLinks(from: Destination, to: Destination, date: LocalDate): List<Pair<String, String>> =
+        if (!from.isIndia || !to.isIndia) listOf(
+            "Search" to google("taxi transfer ${from.name.substringBefore(" (")} to ${to.name.substringBefore(" (")} ${date.format(human)}"),
+            "Klook" to "https://www.klook.com/en-IN/search/result/?query=" + enc("${from.name.substringBefore(" (")} to ${to.name.substringBefore(" (")} transfer"),
+        ) else listOf(
         "Savaari" to "https://www.savaari.com/outstation-cabs",
         "Ola Outstation" to "https://www.olacabs.com/outstation",
         "Search" to google("outstation taxi ${from.name.substringBefore(" (")} to ${to.name.substringBefore(" (")} ${date.format(human)}"),
@@ -200,21 +207,30 @@ object BookingLinks {
 
     /** Booking.com search for the town and dates; group_adults and room count from the plan. */
     fun bookingCom(place: Destination, checkIn: LocalDate, checkOut: LocalDate, adults: Int, rooms: Int): String =
-        "https://www.booking.com/searchresults.html?ss=" + enc("${place.name.substringBefore(" (")}, India") +
+        Affiliate.wrap(Affiliate.Program.BOOKING, bookingComPlain(place, checkIn, checkOut, adults, rooms))
+
+    private fun bookingComPlain(place: Destination, checkIn: LocalDate, checkOut: LocalDate, adults: Int, rooms: Int): String =
+        "https://www.booking.com/searchresults.html?ss=" + enc("${place.name.substringBefore(" (")}, ${place.country}") +
             "&checkin=$checkIn&checkout=$checkOut&group_adults=${adults.coerceAtLeast(1)}&no_rooms=${rooms.coerceAtLeast(1)}&group_children=0"
 
     /** Booking.com search with a per-night price ceiling in rupees (their "your budget" filter). */
     fun bookingComUnder(place: Destination, checkIn: LocalDate, checkOut: LocalDate, adults: Int, rooms: Int, maxPerNightPaise: Long): String =
-        bookingCom(place, checkIn, checkOut, adults, rooms) +
-            "&selected_currency=INR&nflt=" + enc("price=INR-min-${(maxPerNightPaise / 100).coerceAtLeast(100)}-1")
+        Affiliate.wrap(
+            Affiliate.Program.BOOKING,
+            bookingComPlain(place, checkIn, checkOut, adults, rooms) +
+                "&selected_currency=INR&nflt=" + enc("price=INR-min-${(maxPerNightPaise / 100).coerceAtLeast(100)}-1"),
+        )
 
     /** Agoda search by place name and dates, prices in rupees. */
     fun agoda(place: Destination, checkIn: LocalDate, checkOut: LocalDate, adults: Int, rooms: Int): String =
-        "https://www.agoda.com/search?textToSearch=" + enc("${place.name.substringBefore(" (")}, India") +
-            "&checkIn=$checkIn&checkOut=$checkOut&adults=${adults.coerceAtLeast(1)}&rooms=${rooms.coerceAtLeast(1)}&currencyCode=INR"
+        Affiliate.wrap(
+            Affiliate.Program.AGODA,
+            "https://www.agoda.com/search?textToSearch=" + enc("${place.name.substringBefore(" (")}, ${place.country}") +
+                "&checkIn=$checkIn&checkOut=$checkOut&adults=${adults.coerceAtLeast(1)}&rooms=${rooms.coerceAtLeast(1)}&currencyCode=INR",
+        )
 
     fun googleHotels(place: Destination, hostels: Boolean): String =
-        "https://www.google.com/travel/search?q=" + enc((if (hostels) "hostels in " else "hotels in ") + place.name.substringBefore(" (") + ", India")
+        "https://www.google.com/travel/search?q=" + enc((if (hostels) "hostels in " else "hotels in ") + place.name.substringBefore(" (") + ", ${place.country}")
 
     /** Aviasales search for an airport pair (adds your Travelpayouts marker when it's set). */
     fun aviasalesLink(fromCode: String, toCode: String, date: LocalDate, marker: String?): Pair<String, String> =

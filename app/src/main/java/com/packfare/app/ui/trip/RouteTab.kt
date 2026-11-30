@@ -112,8 +112,11 @@ internal fun RouteTab(
             )
         }
         item {
+            val abroad = state.legs.mapNotNull { Destinations.find(it.leg.toName) }.firstOrNull { !it.isIndia }
             Text(
-                "Fares are estimates (≈) from distance and typical Indian prices; the booking sites show today's price. Tap \"Use this\" to put an option in your plan, or Edit to enter what you actually paid.",
+                "Fares are estimates (≈) from distance and typical " + (if (abroad != null) "prices for the country" else "Indian prices") +
+                    "; the booking sites show today's price. Tap \"Use this\" to put an option in your plan, or Edit to enter what you actually paid." +
+                    (abroad?.let { com.packfare.app.domain.Currencies.rateNote(it) }?.let { "\nMoney: $it" } ?: ""),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

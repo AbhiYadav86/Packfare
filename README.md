@@ -288,7 +288,17 @@ app/src/main/java/com/packfare/app/
   shareable trip card (10), states collected (11), safety basics (12)
 - Home-currency display for international travellers
 
-## Recent releases (v0.16 – v0.21)
+## Recent releases (v0.16 – v0.22)
+
+### v0.22.0: Packfare goes global
+- **World places**: 100 countries and about 820 places outside India (Japan 41, Indonesia 40, Thailand 32, Italy 26...) are searchable and plannable like any Indian stop. Daily costs scale by a per-country price level. Code: `domain/World.kt`, `domain/WorldData.kt`.
+- **Currency**: money stays in rupees; foreign places show the local amount next to it (฿1,200 ≈ ₹3,240) with a live rate from Frankfurter (ECB data), falling back to built-in approximate rates offline. Code: `domain/Currencies.kt`, `fx/FxClient.kt`.
+- **Flights, trains, buses and taxis anywhere**: Route options now work for any pair of places, including India to abroad and between countries. Code: `domain/GlobalFares.kt`.
+- **Visa card** in Trips > Bookings for every foreign country on the trip, for Indian passport holders (open passport-index data, as of February 2026; always confirm on the official site). Code: `domain/Visa.kt`.
+- **Arrival-time day plan** in Trips > Today: say when you land or arrive and Packfare shapes the first day. A 11:30 pm landing goes to the hotel and sleeps, with a 2-hour outing next morning; a 5:30 pm arrival gets a short outing and dinner. Includes an arrival-day budget. Code: `domain/ArrivalPlanner.kt`.
+- **Backgrounds**: real open-licence photos from around the world (Wikimedia Commons via Wikipedia), mixed by scene (temples, coast, mountains, desert, cities...), with a drawn scene when offline. The compass now has a bezel, degree numerals, intercardinal letters, a 16-point rose, and a map pin at the end of its trail.
+- Database version 5 (adds the arrival time to trips, with a migration).
+
 
 ### v0.21.0
 - Affiliate tracking for 12Go, Agoda and Booking.com links: set your Travelpayouts marker and the three promo IDs in `local.properties` or GitHub secrets (see "Turning on live flight prices"). Without them links stay plain. Code: `fares/Affiliate.kt`.

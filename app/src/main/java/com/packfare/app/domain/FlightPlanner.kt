@@ -73,6 +73,7 @@ object FlightPlanner {
      * if that's a different one. For Kullu: KUU and IXC; for Ooty: CJB; for Delhi: DEL.
      */
     fun candidatesFor(d: Destination): List<Airport> {
+        if (!d.isIndia) return listOfNotNull(GlobalFares.airportOf(d))
         val own = Airports[d.airport]
         if (d.lat.isNaN()) return listOfNotNull(own)
         val nearest = own ?: Airports.nearest(d.lat, d.lon, NEAREST_MAX_KM)
@@ -82,6 +83,7 @@ object FlightPlanner {
 
     /** Every sensible airport pair, best first (fare + transfers + time). */
     fun plans(from: Destination, to: Destination): List<FlightPlan> {
+        if (!from.isIndia || !to.isIndia) return GlobalFares.flightPlans(from, to)
         val origins = candidatesFor(from)
         val dests = candidatesFor(to)
         val plans = mutableListOf<FlightPlan>()

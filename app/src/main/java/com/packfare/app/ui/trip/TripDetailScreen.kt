@@ -196,6 +196,7 @@ fun TripDetailScreen(
                     onDeleteActivity = vm::deleteActivity,
                     onAddActivity = { addingActivity = true },
                     onLogBill = { onAddExpense(false) },
+                    onSetArrival = vm::setArrivalMinute,
                 )
                 TripTab.BOOKINGS -> BookingsTab(
                     trip = state.trip,

@@ -48,8 +48,9 @@ object LegOptions {
         val hills = from.hills || to.hills
         val roadKm = if (hills) max(straight * 1.35, straight + 40) else straight * 1.25
         if (roadKm > 700) return null
-        val perKm = if (hills) 17_00L else 13_00L
-        val cabPaise = FareEstimator.roundToTen(max(1_500_00L, (roadKm * perKm).roundToLong()))
+        val level = if (from.isIndia && to.isIndia) 1.0 else Math.pow((from.costFactor + to.costFactor) / 2, 0.9)
+        val perKm = ((if (hills) 17_00L else 13_00L) * level).roundToLong()
+        val cabPaise = FareEstimator.roundToTen(max((1_500_00L * level).roundToLong(), (roadKm * perKm).roundToLong()))
         val cabs = ceil(people.coerceAtLeast(1) / 4.0).toInt()
         val group = cabs * cabPaise
         val hours = FareEstimator.round1(roadKm / if (hills) 32.0 else 50.0)
@@ -66,6 +67,7 @@ object LegOptions {
 
     fun forLeg(from: Destination, to: Destination, people: Int): Map<Journey, List<LegOption>> {
         val n = people.coerceAtLeast(1)
+        val abroad = !from.isIndia || !to.isIndia
         val out = linkedMapOf<Journey, MutableList<LegOption>>()
         fun add(o: LegOption) { out.getOrPut(o.journey) { mutableListOf() } += o }
 
@@ -74,10 +76,12 @@ object LegOptions {
                 TransportMode.FLIGHT -> Unit // handled below, one row per airport plan
                 else -> add(
                     LegOption(
-                        Journey.of(o.mode), o.mode, o.mode.label,
+                        Journey.of(o.mode), o.mode, if (abroad) Journey.of(o.mode).label else o.mode.label,
                         perPersonPaise = o.farePaise, groupPaise = o.farePaise * n,
                         hours = o.hours, overnight = o.overnight,
                         detail = when {
+                            abroad && o.mode in TransportMode.TRAIN_CLASSES -> "About ${o.distanceKm} km by rail. Compare on 12Go or the national rail site; book a few days ahead for the best fare."
+                            abroad && o.mode == TransportMode.BUS_AC_SLEEPER -> "About ${o.distanceKm} km by road. Coaches and minibuses; 12Go or the local operator."
                             o.mode in TransportMode.TRAIN_CLASSES -> "About ${o.distanceKm} km by rail. Book on IRCTC about 60 days ahead."
                             o.mode == TransportMode.BUS_AC_SLEEPER -> "About ${o.distanceKm} km by road, AC sleeper or seater."
                             o.mode == TransportMode.SHARED_JEEP -> "Leaves when full; fixed fare per seat."

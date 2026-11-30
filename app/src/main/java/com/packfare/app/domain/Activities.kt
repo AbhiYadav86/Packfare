@@ -23,6 +23,8 @@ data class ActivityIdea(
     val source: IdeaSource = IdeaSource.CURATED,
     /** The price was guessed from the kind of place (no price in the guide). */
     val estimated: Boolean = false,
+    /** A longer write-up for the detail popup: the guide's description, address, hours and entry notes. */
+    val detail: String = "",
 ) {
     /** What goes into the budget: the low end, because backpacker trips plan on cheap options. */
     val planPaise: Long get() = lowPaise ?: 0L

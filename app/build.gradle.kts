@@ -10,6 +10,7 @@ plugins {
 // Secrets live in local.properties (never committed):
 //   travelpayouts.token=YOUR_API_TOKEN
 //   travelpayouts.marker=YOUR_PARTNER_ID
+//   travelpayouts.promo12go=ID    travelpayouts.promoAgoda=ID    travelpayouts.promoBooking=ID
 val localProps = Properties().apply {
     val f = rootProject.file("local.properties")
     if (f.exists()) f.inputStream().use { load(it) }
@@ -24,15 +25,18 @@ android {
         minSdk = 26
         targetSdk = 35
         // Base version: change these two when you start a new version (e.g. 0.20).
-        // GitHub builds add the run number: 0.19.<run>; local builds stay 0.19.0.
-        val baseVersionCode = 1900
-        val baseVersionName = "0.19"
+        // GitHub builds add the run number: 0.21.<run>; local builds stay 0.21.0.
+        val baseVersionCode = 2200
+        val baseVersionName = "0.22"
         val ciRun = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull()
         versionCode = baseVersionCode + (ciRun ?: 0)
         versionName = if (ciRun != null) "$baseVersionName.$ciRun" else "$baseVersionName.0"
 
         buildConfigField("String", "TRAVELPAYOUTS_TOKEN", "\"${localProps.getProperty("travelpayouts.token", "")}\"")
         buildConfigField("String", "TRAVELPAYOUTS_MARKER", "\"${localProps.getProperty("travelpayouts.marker", "")}\"")
+        buildConfigField("String", "TP_PROMO_12GO", "\"${localProps.getProperty("travelpayouts.promo12go", "")}\"")
+        buildConfigField("String", "TP_PROMO_AGODA", "\"${localProps.getProperty("travelpayouts.promoAgoda", "")}\"")
+        buildConfigField("String", "TP_PROMO_BOOKING", "\"${localProps.getProperty("travelpayouts.promoBooking", "")}\"")
     }
 
     // A fixed test key so every test APK (from Android Studio or GitHub Actions) installs over the

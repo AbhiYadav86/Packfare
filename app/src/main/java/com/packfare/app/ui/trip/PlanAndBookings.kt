@@ -117,6 +117,10 @@ fun TripPlanCard(
     onLogBill: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    var detail by remember { mutableStateOf<ActivityDetail?>(null) }
+    detail?.let { d ->
+        ActivityDetailDialog(d, onDismiss = { detail = null })
+    }
     Card(modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -150,27 +154,24 @@ fun TripPlanCard(
                 }
                 d.activities.forEach { idea ->
                     val added = activities.any { it.title == idea.name && it.dayEpoch == dayEpoch }
-                    SuggestionRow(d.place, idea, added) {
-                        onAddSuggestion(idea.name, dayEpoch, idea.planPaise, idea.note.takeIf { it.isNotBlank() })
-                    }
+                    val add = { onAddSuggestion(idea.name, dayEpoch, idea.planPaise, idea.note.takeIf { it.isNotBlank() }) }
+                    SuggestionRow(
+                        d.place, idea, added, onAdd = add,
+                        onOpen = {
+                            detail = ActivityDetail(
+                                idea.name, d.place, idea.costLabel, idea.detail.ifBlank { idea.note },
+                                actionLabel = if (added) null else "+ Add to Day ${d.day}", onAction = add,
+                            )
+                        },
+                    )
                 }
-                mine.forEach { a -> ActivityRow(a, onSetDone, onDelete, onLogBill) }
+                mine.forEach { a -> ActivityRow(a, onSetDone, onDelete, onLogBill, onOpen = { detail = detailFor(a, plan, d.place, onDelete) }) }
             }
             val others = activities.filter { it.id !in shownIds }
             if (others.isNotEmpty()) {
                 HorizontalDivider()
                 Text("Other activities", style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
-                others.forEach { a -> ActivityRow(a, onSetDone, onDelete, onLogBill) }
-            }
-            val planned = activities.filter { !it.done }.sumOf { it.costPaise }
-            if (activities.isNotEmpty()) {
-                HorizontalDivider()
-                Text(
-                    "Activities you've added ≈ ${Money.format(activities.sumOf { it.costPaise })} per person" +
-                        if (planned > 0) " (${Money.format(planned)} still to do)" else "",
-                    style = MaterialTheme.typography.bodySmall,
-                    fontWeight = FontWeight.Medium,
-                )
+                others.forEach { a -> ActivityRow(a, onSetDone, onDelete, onLogBill, onOpen = { detail = detailFor(a, plan, plan.firstOrNull()?.place.orEmpty(), onDelete) }) }
             }
             Text(
                 "Prices are estimates per person. Ideas marked \"est.\" are guessed from the kind of place. " +
@@ -183,8 +184,8 @@ fun TripPlanCard(
 }
 
 @Composable
-private fun SuggestionRow(place: String, idea: ActivityIdea, added: Boolean, onAdd: () -> Unit) {
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+private fun SuggestionRow(place: String, idea: ActivityIdea, added: Boolean, onAdd: () -> Unit, onOpen: () -> Unit) {
+    Row(Modifier.fillMaxWidth().clickable(onClick = onOpen), verticalAlignment = Alignment.CenterVertically) {
         PlacePhoto(query = "${idea.name} $place", modifier = Modifier.padding(end = 10.dp))
         Column(Modifier.weight(1f)) {
             Text(idea.name, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
@@ -201,10 +202,10 @@ private fun SuggestionRow(place: String, idea: ActivityIdea, added: Boolean, onA
 }
 
 @Composable
-private fun ActivityRow(a: ActivityEntity, onSetDone: (ActivityEntity, Boolean) -> Unit, onDelete: (ActivityEntity) -> Unit, onLogBill: () -> Unit) {
+private fun ActivityRow(a: ActivityEntity, onSetDone: (ActivityEntity, Boolean) -> Unit, onDelete: (ActivityEntity) -> Unit, onLogBill: () -> Unit, onOpen: () -> Unit) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Checkbox(checked = a.done, onCheckedChange = { onSetDone(a, it) })
-        Column(Modifier.weight(1f)) {
+        Column(Modifier.weight(1f).clickable(onClick = onOpen)) {
             Text(
                 a.title,
                 style = MaterialTheme.typography.bodyMedium,
@@ -219,6 +220,56 @@ private fun ActivityRow(a: ActivityEntity, onSetDone: (ActivityEntity, Boolean) 
         if (a.done && a.costPaise > 0) TextButton(onClick = onLogBill) { Text("🧾 Log bill") }
         TextButton(onClick = { onDelete(a) }) { Text("Remove") }
     }
+}
+
+/** What the activity popup shows. [actionLabel] null = no button (already in the plan). */
+data class ActivityDetail(
+    val title: String,
+    val place: String,
+    val costLabel: String,
+    val text: String,
+    val actionLabel: String?,
+    val onAction: () -> Unit,
+)
+
+private fun detailFor(a: ActivityEntity, plan: List<ItineraryDay>, place: String, onDelete: (ActivityEntity) -> Unit): ActivityDetail {
+    val idea = plan.flatMap { it.activities }.firstOrNull { it.name == a.title }
+    return ActivityDetail(
+        a.title, place,
+        if (a.costPaise > 0) "≈ ${Money.format(a.costPaise)} per person" else "free",
+        idea?.detail?.ifBlank { null } ?: a.note.orEmpty(),
+        actionLabel = "Remove from plan", onAction = { onDelete(a) },
+    )
+}
+
+/** A short write-up of an activity: the guide's description, where, when and what it costs. */
+@Composable
+fun ActivityDetailDialog(d: ActivityDetail, onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(d.title) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                PlacePhoto(query = "${d.title} ${d.place}", size = 160.dp)
+                Text(d.costLabel, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
+                if (d.text.isNotBlank()) {
+                    Text(d.text, style = MaterialTheme.typography.bodyMedium)
+                } else {
+                    com.packfare.app.ui.components.PlaceBlurb(query = "${d.title} ${d.place}", subject = d.title, maxLines = 12)
+                }
+                Text(
+                    "Prices are estimates; check on the day.",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        },
+        confirmButton = {
+            if (d.actionLabel != null) TextButton(onClick = { d.onAction(); onDismiss() }) { Text(d.actionLabel) }
+            else TextButton(onClick = onDismiss) { Text("Close") }
+        },
+        dismissButton = if (d.actionLabel != null) ({ TextButton(onClick = onDismiss) { Text("Close") } }) else null,
+    )
 }
 
 @Composable
@@ -349,6 +400,7 @@ fun BookingsTab(
         if (trip != null && items.isNotEmpty()) {
             BudgetAfterBookingsCard(BudgetAfterBookings.compute(trip.budgetPaise, spentPaise, items))
         }
+        foreignStops(trip, legs).forEach { VisaCard(it) }
         Text("Book and keep your tickets", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
         Text(
             "Use the links to book, then tap \"I've booked this\" and enter the price. Add the ticket or confirmation PDF " +

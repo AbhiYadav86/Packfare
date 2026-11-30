@@ -137,7 +137,8 @@ fun HotelsTab(
                     }
                     Text(
                         "Booking.com opens already filtered to ${Money.format(cap)} a night. Agoda has no budget filter in its link, " +
-                            "so set the price slider there.",
+                            "so set the price slider there." +
+                            (com.packfare.app.domain.Currencies.rateNote(place)?.let { "\n$it" } ?: ""),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )

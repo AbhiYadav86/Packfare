@@ -379,6 +379,12 @@ class TripDetailViewModel(
         viewModelScope.launch { repository.updateTrip(trip.copy(bookings = com.packfare.app.domain.BookingItem.encode(updated))) }
     }
 
+    /** When you reach the first stop (minutes after midnight), or null to clear. */
+    fun setArrivalMinute(minute: Int?) {
+        val trip = state.value.trip ?: return
+        viewModelScope.launch { repository.updateTrip(trip.copy(arrivalMinute = minute)) }
+    }
+
     fun setCompany(company: String) {
         val trip = state.value.trip ?: return
         viewModelScope.launch { repository.updateTrip(trip.copy(company = company.ifBlank { null })) }

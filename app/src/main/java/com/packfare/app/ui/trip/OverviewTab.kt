@@ -51,20 +51,42 @@ internal fun OverviewTab(
     onDeleteActivity: (com.packfare.app.data.ActivityEntity) -> Unit,
     onAddActivity: () -> Unit,
     onLogBill: () -> Unit,
+    onSetArrival: (Int?) -> Unit,
 ) {
     LazyColumn(
         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 160.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        item { RunwayCard(state.runway, state.members.size, onEditPlan) }
-
-        val bookings = com.packfare.app.domain.BookingItem.decode(state.trip?.bookings)
-        if (bookings.isNotEmpty() && state.trip != null) {
-            item {
-                BudgetAfterBookingsCard(
-                    com.packfare.app.domain.BudgetAfterBookings.compute(state.trip.budgetPaise, state.spentPaise, bookings),
+        item {
+            val people = state.members.size.coerceAtLeast(1)
+            val planBudget = state.trip?.takeIf { it.budgetPaise > 0 }?.let {
+                com.packfare.app.domain.PlanBudget.compute(
+                    it.budgetPaise, state.spentPaise, com.packfare.app.domain.BookingItem.decode(it.bookings),
+                    activities.map { a -> a.costPaise to a.done }, people,
                 )
             }
+            val today = java.time.LocalDate.now()
+            val placeName = state.plan.firstOrNull { it.date == today }?.place ?: state.plan.firstOrNull()?.place
+                ?: state.trip?.destination?.split("→")?.firstOrNull()?.trim()
+            val weatherPlace = placeName?.let { com.packfare.app.domain.Destinations.find(it) }
+            RunwayCard(
+                state.runway, people, onEditPlan, planBudget,
+                weather = { WeatherStrip(weatherPlace, state.plan.firstOrNull()?.date) },
+            )
+        }
+
+        item {
+            val stop = firstStop(state.trip, state.legs)
+            val style = com.packfare.app.domain.TravelStyle.fromName(state.trip?.style)
+            val sight = state.plan.firstOrNull()?.activities?.firstOrNull()?.name
+            ArrivalDayCard(
+                stop = stop,
+                style = style,
+                arrivalMinute = state.trip?.arrivalMinute,
+                flight = state.legs.firstOrNull()?.leg?.mode == com.packfare.app.domain.TransportMode.FLIGHT.name,
+                firstSight = sight,
+                onSetArrival = onSetArrival,
+            )
         }
 
         item {
@@ -213,7 +235,13 @@ internal fun OverviewTab(
 }
 
 @Composable
-private fun RunwayCard(r: RunwayReport?, people: Int, onEditPlan: () -> Unit) {
+private fun RunwayCard(
+    r: RunwayReport?,
+    people: Int,
+    onEditPlan: () -> Unit,
+    plan: com.packfare.app.domain.PlanBudget?,
+    weather: @Composable () -> Unit,
+) {
     Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(HeroGradient).padding(20.dp)) {
         Column {
             if (r == null || r.status == PaceStatus.NO_BUDGET) {
@@ -234,16 +262,36 @@ private fun RunwayCard(r: RunwayReport?, people: Int, onEditPlan: () -> Unit) {
             }
             Text(headline, color = Color.White.copy(alpha = 0.85f), style = MaterialTheme.typography.labelLarge)
 
-            val big = if (r.status == PaceStatus.NOT_STARTED || r.status == PaceStatus.FINISHED) {
-                Money.format(r.dailyTargetPaise)
-            } else {
-                Money.format((r.allowancePerDayPaise - r.todaySpentPaise).coerceAtLeast(0))
+            // The headline number: what's left after bookings, bills and the activities you plan to do.
+            val left = plan?.leftPaise ?: r.remainingPaise
+            Text(
+                Money.format(kotlin.math.abs(left)),
+                color = if (left >= 0) Color.White else Color(0xFFFFD166),
+                style = MaterialTheme.typography.displayMedium,
+                fontWeight = FontWeight.Bold,
+            )
+            Text(
+                (if (left >= 0) "left after your plan" else "over budget after your plan") + if (people > 1) " (group of $people)" else "",
+                color = Color.White,
+                style = MaterialTheme.typography.titleSmall,
+            )
+            plan?.let {
+                val a = it.after
+                Text(
+                    "Budget ${Money.format(a.budgetPaise)} − booked ${Money.format(a.bookedPaise)} − still to book ${Money.format(a.stillToBookPaise)}" +
+                        " − bills ${Money.format(a.spentPaise)} − planned activities ${Money.format(it.activitiesPaise)}",
+                    color = Color.White.copy(alpha = 0.8f),
+                    style = MaterialTheme.typography.labelSmall,
+                    modifier = Modifier.padding(top = 4.dp),
+                )
             }
-            Text(big, color = Color.White, style = MaterialTheme.typography.displaySmall, fontWeight = FontWeight.Bold)
+            Spacer(Modifier.height(12.dp))
+            weather()
+            Spacer(Modifier.height(12.dp))
             Text(
                 when (r.status) {
-                    PaceStatus.NOT_STARTED, PaceStatus.FINISHED -> "daily budget" + if (people > 1) " for the group" else ""
-                    else -> "left to spend today (spent ${Money.format(r.todaySpentPaise)})"
+                    PaceStatus.NOT_STARTED, PaceStatus.FINISHED -> "Daily budget ${Money.format(r.dailyTargetPaise)}" + if (people > 1) " for the group" else ""
+                    else -> "Left to spend today ${Money.format((r.allowancePerDayPaise - r.todaySpentPaise).coerceAtLeast(0))} (spent ${Money.format(r.todaySpentPaise)})"
                 },
                 color = Color.White,
                 style = MaterialTheme.typography.bodyMedium,
@@ -263,11 +311,6 @@ private fun RunwayCard(r: RunwayReport?, people: Int, onEditPlan: () -> Unit) {
             Row {
                 Stat("Avg / day", Money.format(r.avgPerDayPaise), Modifier.weight(1f))
                 Stat("Target / day", Money.format(r.dailyTargetPaise), Modifier.weight(1f))
-                Stat(
-                    if (r.remainingPaise >= 0) "Left" else "Over",
-                    Money.format(kotlin.math.abs(r.remainingPaise)),
-                    Modifier.weight(1f),
-                )
             }
 
             val pace = when {
