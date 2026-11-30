@@ -8,14 +8,14 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class V024Test {
-    private val pack get() = Destinations.all.filter { it.bulk }
+    private val pack get() = Destinations.all.filter { it.isGeneratedTown }
     private fun near(lat: Double, lon: Double, iso: String) =
         pack.filter { it.iso == iso }.minByOrNull { FareEstimator.haversineKm(lat, lon, it.lat, it.lon) }!!
 
     @Test fun landmassIdsExistForPackAndHandMadePlaces() {
         assertTrue(pack.all { it.landmass != 0 })
         assertTrue(Destinations.all.filter { !it.bulk }.count { it.landmass != 0 } > 1_700)
-        assertTrue(pack.map { it.landmass }.toSet().size in 40..400)
+        assertTrue(pack.map { it.landmass }.toSet().size in 40..1_500)
     }
 
     @Test fun mainlandTownsShareALandmassAndIslandsDoNot() {
@@ -76,7 +76,7 @@ class V024Test {
     }
 
     @Test fun packTiersAreNeutralAndRailFollowsRegion() {
-        assertTrue(pack.all { it.tier == CostTier.MID })
+        assertTrue(Destinations.all.filter { it.bulk }.all { it.tier == CostTier.MID })
         val smallDe = pack.first { it.iso == "DE" && it.pop in 20_000..40_000 }
         val smallUs = pack.first { it.iso == "US" && it.pop in 20_000..60_000 }
         val bigUs = pack.first { it.iso == "US" && it.pop > 1_000_000 }
@@ -85,6 +85,6 @@ class V024Test {
         assertFalse(smallUs.rail)
         assertTrue(bigUs.rail)
         assertFalse(kuwait.rail)
-        assertTrue(pack.count { it.rail } in 5_000..9_000)
+        assertTrue(pack.count { it.pop > 0 && it.rail } in 5_000..12_000)
     }
 }

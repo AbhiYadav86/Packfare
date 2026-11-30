@@ -88,6 +88,21 @@ data class DailyCosts(
     }
 }
 
+enum class PlaceKind { TOWN, PARK, TREK, SIGHT }
+
+/** What a traveller needs to know about a park, trek or natural sight that has no town of its own. */
+data class SpotInfo(
+    val days: Int,
+    /** E easy, M moderate, H hard, X extreme (treks only, blank otherwise). */
+    val difficulty: String,
+    /** Best months, for example "Mar-May,Oct-Nov". */
+    val season: String,
+    /** The nearest town with beds, food and transport. */
+    val gateway: String?,
+    val gatewayKm: Int?,
+    val note: String?,
+)
+
 data class Destination(
     val name: String,
     val region: String,
@@ -126,7 +141,14 @@ data class Destination(
     val bulk: Boolean = false,
     /** Landmass id (0 = unknown): places on different landmasses are cut off from each other by sea. */
     val landmass: Int = 0,
+    /** Town, national park, trek or natural sight. Parks, treks and sights link to a gateway town via [spot]. */
+    val kind: PlaceKind = PlaceKind.TOWN,
+    /** Extra facts for parks, treks and sights (null for ordinary towns). */
+    val spot: SpotInfo? = null,
 ) {
+    /** One of the thousands of generated towns (as opposed to hand-made places, parks and treks). */
+    val isGeneratedTown: Boolean get() = bulk && kind == PlaceKind.TOWN
+
     /** True when a road or rail trip between the two is impossible: an island flag, or (for pack places) different landmasses. */
     fun separatedByWater(other: Destination): Boolean =
         island || other.island ||
@@ -409,27 +431,32 @@ object Destinations {
     val worldRegions: List<String> by lazy { all.filter { !it.isIndia }.map { it.region }.distinct().sorted() }
 
     /** Builds every lookup table now (call off the main thread at start-up). */
-    fun warmUp(): Int = all.size + index.size
+    fun warmUp(): Int = all.size + index.size + genIndex.size
 
     // Lookup tables, built once: find() and search() run on every keystroke, over 20,000 places.
     private val lowName: Array<String> by lazy { Array(all.size) { all[it].name.lowercase() } }
     private val lowRegion: Array<String> by lazy { Array(all.size) { all[it].region.lowercase() } }
-    private val index: Map<String, Destination> by lazy {
-        val m = HashMap<String, Destination>(all.size * 2)
-        for (d in all) { m.putIfAbsent(d.name.lowercase(), d); m.putIfAbsent(d.wikivoyage.lowercase(), d) }
-        m
+    // Hand-made places win over generated towns that share a name ("Havelock" is the Andaman island).
+    private fun exactIndex(list: List<Destination>): Map<String, Destination> {
+        val m = HashMap<String, Destination>(list.size * 2)
+        for (d in list) { m.putIfAbsent(d.name.lowercase(), d); m.putIfAbsent(d.wikivoyage.lowercase(), d) }
+        return m
     }
-    private val baseIndex: Map<String, Destination> by lazy {
-        val m = HashMap<String, Destination>(all.size * 2)
-        for (d in all) m.putIfAbsent(d.name.substringBefore(" (").lowercase(), d)
-        m
+    private fun baseIndex(list: List<Destination>): Map<String, Destination> {
+        val m = HashMap<String, Destination>(list.size * 2)
+        for (d in list) m.putIfAbsent(d.name.substringBefore(" (").lowercase(), d)
+        return m
     }
+    private val index: Map<String, Destination> by lazy { exactIndex(all.filter { !it.isGeneratedTown }) }
+    private val baseIdx: Map<String, Destination> by lazy { baseIndex(all.filter { !it.isGeneratedTown }) }
+    private val genIndex: Map<String, Destination> by lazy { exactIndex(all.filter { it.isGeneratedTown }) }
+    private val genBaseIdx: Map<String, Destination> by lazy { baseIndex(all.filter { it.isGeneratedTown }) }
     private val byRegion: Map<String, List<Destination>> by lazy { all.groupBy { it.region } }
 
     /** Hubs first, then the other towns in that region: hand-made A–Z, then the big packs by population. */
     fun inRegion(region: String): List<Destination> =
         (byRegion[region] ?: emptyList()).sortedWith(
-            compareBy({ !it.hub }, { it.bulk }, { if (it.bulk) -it.pop else 0 }, { if (it.hub) "" else it.name }),
+            compareBy({ !it.hub }, { it.isGeneratedTown }, { if (it.isGeneratedTown) -it.pop else 0 }, { if (it.hub) "" else it.name }),
         )
 
     fun hubsIn(region: String) = hubs.filter { it.region == region }
@@ -439,7 +466,9 @@ object Destinations {
         val q = name.trim().lowercase()
         if (q.isEmpty()) return null
         return index[q]
-            ?: baseIndex[q]
+            ?: baseIdx[q]
+            ?: genIndex[q]
+            ?: genBaseIdx[q]
             ?: hubs.firstOrNull { it.name.lowercase().contains(q) && q.length >= 4 }
             ?: hubs.firstOrNull { it.name.length >= 5 && q.contains(it.name.lowercase()) }
     }
@@ -454,13 +483,13 @@ object Destinations {
         val starts = HashSet<Destination>()
         for (d in hits) if (d.name.lowercase().startsWith(q)) starts.add(d)
         return hits.sortedWith(
-            compareBy({ if (it in starts) 0 else 1 }, { !it.hub }, { it.bulk }, { if (it.bulk) -it.pop else 0 }, { it.name.length }),
+            compareBy({ if (it in starts) 0 else 1 }, { !it.hub }, { it.isGeneratedTown }, { if (it.isGeneratedTown) -it.pop else 0 }, { it.name.length }),
         ).take(limit)
     }
 
     /** Hubs sorted by distance from a point, with km. */
     fun nearest(lat: Double, lon: Double, limit: Int = 5): List<Pair<Destination, Int>> =
         all.map { it to FareEstimator.haversineKm(lat, lon, it.lat, it.lon).toInt() }
-            .sortedWith(compareBy({ it.second }, { it.first.bulk }))
+            .sortedWith(compareBy({ it.second }, { it.first.isGeneratedTown }))
             .take(limit)
 }

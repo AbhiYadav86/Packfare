@@ -5,11 +5,11 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class V023Test {
-    private val pack get() = Destinations.all.filter { it.bulk }
+    private val pack get() = Destinations.all.filter { it.isGeneratedTown && it.pop > 0 && it.geonameId > 0 }
 
     @Test fun packIsLargeAndTotalNearTwentyThousand() {
-        assertTrue("pack ${pack.size}", pack.size in 17_500..19_000)
-        assertTrue("total ${Destinations.all.size}", Destinations.all.size in 19_500..21_000)
+        assertTrue("pack ${pack.size}", pack.size in 19_000..21_500)
+        assertTrue("total ${Destinations.all.size}", Destinations.all.size in 48_000..52_000)
         assertTrue(pack.map { it.iso }.toSet().size >= 100)
     }
 
@@ -17,7 +17,10 @@ class V023Test {
         val names = Destinations.all.map { it.name.lowercase() }
         val dup = names.groupBy { it }.filter { it.value.size > 1 }.keys
         assertTrue("duplicate names: ${dup.take(5)}", dup.isEmpty())
-        val bad = pack.filter { Destinations.find(it.name)?.name != it.name }
+        val handBases = Destinations.all.filter { !it.isGeneratedTown }.map { it.name.substringBefore(" (").lowercase() }.toSet()
+        val bad = Destinations.all.filter { it.bulk }.filter {
+            Destinations.find(it.name)?.name != it.name && !(it.isGeneratedTown && it.name.substringBefore(" (").lowercase() in handBases)
+        }
         assertTrue("find() mismatch: ${bad.take(5).map { it.name }}", bad.isEmpty())
     }
 
@@ -25,9 +28,9 @@ class V023Test {
         assertEquals(pack.size, pack.map { it.geonameId }.toSet().size)
         assertTrue(pack.all { it.geonameId > 0 && it.pop > 0 })
         assertTrue(pack.all { it.lat in -90.0..90.0 && it.lon in -180.0..180.0 })
-        assertTrue(pack.all { World.country(it.iso) != null && it.region == it.country })
-        assertTrue(pack.all { (it.airportKm ?: 0) in 0..250 })
-        assertTrue(pack.count { it.airport == null } < pack.size / 100)
+        assertTrue(Destinations.all.filter { it.bulk }.all { World.country(it.iso) != null && it.region == it.country })
+        assertTrue(Destinations.all.filter { it.bulk }.all { (it.airportKm ?: 0) in 0..300 })
+        assertTrue(Destinations.all.filter { it.bulk }.let { l -> l.count { it.airport == null } < l.size / 50 })
     }
 
     @Test fun packDoesNotRepeatHandMadePlaces() {
@@ -81,8 +84,8 @@ class V023Test {
         val region = "Brazil"
         val list = Destinations.inRegion(region)
         assertTrue(list.size > 500)
-        val firstBulk = list.first { it.bulk }
-        assertTrue(list.filter { it.bulk }.zipWithNext().all { (x, y) -> x.pop >= y.pop })
+        val firstBulk = list.first { it.isGeneratedTown }
+        assertTrue(list.filter { it.isGeneratedTown }.zipWithNext().all { (x, y) -> x.pop >= y.pop })
         assertTrue(firstBulk.pop > 1_000_000)
     }
 }

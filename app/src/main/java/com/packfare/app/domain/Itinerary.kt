@@ -88,6 +88,16 @@ object Themes {
 
     /** Hand-tagged hubs; for the other towns, hills mean mountains and islands mean beaches. */
     fun of(d: Destination): Set<Theme> = tags[d.name] ?: buildSet {
+        when (d.kind) {
+            PlaceKind.TREK -> { add(M); add(N) }
+            PlaceKind.PARK -> add(N)
+            PlaceKind.SIGHT -> {
+                add(N)
+                val n = d.name.lowercase()
+                if (listOf("temple", "monastery", "church", "ruins", "wat", "angkor", "petra", "castle", "monasteries", "wall", "borobudur", "tikal", "chichen", "tulum", "teotihuacan", "palenque", "copan", "masada", "abu simbel", "valley of the kings", "lines", "tatev", "rock art").any { it in n }) add(H)
+            }
+            PlaceKind.TOWN -> {}
+        }
         if (d.hills) add(M)
         if (d.island) { add(B); add(N) }
     }

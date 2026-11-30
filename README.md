@@ -4,6 +4,14 @@ An offline-first Android app for backpackers in India (Indian and international)
 suggested budget, tracks daily spending and cash, maps the route with fare estimates, splits costs
 with travel buddies, scans receipts and keeps travel documents in an encrypted vault.
 
+## v0.26 – Pack 2: about 50,000 places, with parks, treks and sights
+
+- 29,891 more places (49,918 in all). 399 are hand-written national parks, treks and natural sights (Grand Canyon, Yosemite, Everest Base Camp, Annapurna Circuit, Inca-trail style routes, Kilimanjaro, Torres del Paine, Tour du Mont Blanc and Indian Himalayan treks such as Kedarkantha and Hampta Pass). Each has trek days and difficulty, best months, a permit or booking note, and the nearest gateway town with the distance. Treks fly to the gateway's airport; ATMs are flagged as scarce.
+- 1,988 more real cities (GeoNames, with population) and 27,903 smaller towns from GeoNames' 1,000+ list. The smaller towns have no population figure, so they rank last in search and region lists. They were picked near the parks and treks first, then admin seats, then spread out on a grid, with each country capped at 11% so a few big countries do not swallow the pack.
+- Hand-made places always win a name lookup over generated towns ("Havelock" is still the Andaman island). Duplicates of hand-made places were skipped (Machu Picchu, Serengeti, Grand Canyon and others already exist).
+- Not yet measured on a phone: first start-up parses about 3 MB of text in the background. Please time it on a mid-range Android phone before release.
+- Known limits: park and trek coordinates are written from memory and can be a few kilometres off; dates, permits and fees change, so always check the official site; towns far from any airport have no flight option.
+
 ## v0.25 – Honest estimates and a lighter touch on Wikimedia
 
 - Price tier: all 18,200 pack towns are now neutral (the country's average level). Tested against the 693 hand-made places that have known tiers, a town's population predicted tier worse (41%) than always saying "average" (49%): tier follows how touristy a place is, not its size. Real tiers wait for a popularity signal (Wikipedia pageviews) in a later pack.
