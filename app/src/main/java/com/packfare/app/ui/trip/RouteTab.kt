@@ -3,6 +3,7 @@
 package com.packfare.app.ui.trip
 
 import androidx.compose.foundation.background
+import com.packfare.app.ui.components.PackfareCard
 import androidx.compose.ui.draw.clip
 import com.packfare.app.domain.HotelBudget
 import com.packfare.app.domain.Journey
@@ -88,7 +89,7 @@ internal fun RouteTab(
                 Destinations.find(n)?.let { d -> MapPin(d.wikivoyage, d.lat, d.lon, PinColors.stop, label = d.name, number = i + 1, radius = 10f) }
             }
             if (pins.isNotEmpty()) {
-                Card(Modifier.fillMaxWidth()) {
+                PackfareCard(Modifier.fillMaxWidth()) {
                     PackfareMap(
                         pins = pins,
                         route = pins.map { it.lat to it.lon },
@@ -148,7 +149,7 @@ private fun LegCard(
     var capText by remember(leg.id, defaultCap) { mutableStateOf((defaultCap / 100).toString()) }
     val cap = (Money.parse(capText) ?: defaultCap).coerceAtLeast(0L)
 
-    Card(modifier = Modifier.fillMaxWidth()) {
+    PackfareCard(modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
@@ -238,31 +239,19 @@ private fun LegCard(
 
 @Composable
 private fun OptionRow(o: LegOption, fits: Boolean, chosen: Boolean, people: Int, over: Long?, onUse: () -> Unit) {
-    val bg = if (fits) MaterialTheme.colorScheme.primaryContainer else androidx.compose.ui.graphics.Color.Transparent
-    Row(
-        Modifier.fillMaxWidth().clip(androidx.compose.foundation.shape.RoundedCornerShape(10.dp)).background(bg).padding(horizontal = 10.dp, vertical = 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(o.title, style = MaterialTheme.typography.bodyMedium, fontWeight = if (fits) FontWeight.SemiBold else FontWeight.Normal)
-            Text(
-                listOfNotNull(formatHours(o.hours), if (o.overnight) "🌙 overnight" else null,
-                    if (people > 1) "group ≈ ${Money.format(o.groupPaise)}" else null).joinToString(" · "),
-                style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            o.detail?.let { Text(it, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
-            Text(
-                if (fits) "✓ Fits your budget" else "${Money.format(over ?: 0L)} over",
-                style = MaterialTheme.typography.labelSmall,
-                color = if (fits) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-        Column(horizontalAlignment = Alignment.End) {
-            Text("≈ ${Money.format(o.perPersonPaise)}", fontWeight = FontWeight.SemiBold)
-            if (chosen) Text("In your plan ✓", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
-            else TextButton(onClick = onUse, contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 8.dp)) { Text("Use this") }
-        }
-    }
+    val info = listOfNotNull(
+        formatHours(o.hours), if (o.overnight) "overnight" else null,
+        if (people > 1) "group ≈ ${Money.format(o.groupPaise)}" else null,
+        o.detail,
+        if (fits) "Fits your budget" else "${Money.format(over ?: 0L)} over",
+    ).joinToString(" · ")
+    com.packfare.app.ui.components.OptionCard(
+        selected = chosen,
+        title = o.title,
+        subtitle = info,
+        trailing = "≈ ${Money.format(o.perPersonPaise)}",
+        onClick = { if (!chosen) onUse() },
+    )
 }
 
 /** Add or edit a leg. Suggests cheapest/fastest/best options when both ends are known places. */

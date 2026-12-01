@@ -327,10 +327,10 @@ class TripDetailViewModel(
 
     // ---- Activities ----
 
-    fun addActivity(title: String, dayEpoch: Long?, costPaise: Long, note: String? = null) {
+    fun addActivity(title: String, dayEpoch: Long?, costPaise: Long, note: String? = null, startMin: Int? = null) {
         if (title.isBlank()) return
         viewModelScope.launch {
-            repository.addActivity(ActivityEntity(tripId = tripId, title = title.trim(), dayEpoch = dayEpoch, costPaise = costPaise, note = note))
+            repository.addActivity(ActivityEntity(tripId = tripId, title = title.trim(), dayEpoch = dayEpoch, costPaise = costPaise, note = note, startMin = startMin))
         }
     }
 

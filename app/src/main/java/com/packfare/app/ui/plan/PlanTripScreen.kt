@@ -3,6 +3,7 @@
 package com.packfare.app.ui.plan
 
 import androidx.activity.compose.BackHandler
+import com.packfare.app.ui.components.PackfareCard
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -178,7 +179,7 @@ private fun SearchCard(vm: PlanTripViewModel) {
     var editingTravellers by remember { mutableStateOf(false) }
     val requestLocation = rememberLocationRequest(vm::startNearMe)
 
-    Card(
+    PackfareCard(
         Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(20.dp),
         elevation = CardDefaults.cardElevation(defaultElevation = 6.dp),
@@ -373,7 +374,7 @@ internal fun TravellersDialog(vm: PlanTripViewModel, onDismiss: () -> Unit) {
 
 @Composable
 private fun DraftCard(d: TripSearch, onResume: () -> Unit, onDiscard: () -> Unit) {
-    Card(
+    PackfareCard(
         Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
     ) {
@@ -392,7 +393,7 @@ private fun DraftCard(d: TripSearch, onResume: () -> Unit, onDiscard: () -> Unit
 
 @Composable
 private fun RecentSearchRow(s: TripSearch, onClick: () -> Unit, onRemove: () -> Unit) {
-    Card(Modifier.fillMaxWidth().clickable(onClick = onClick)) {
+    PackfareCard(Modifier.fillMaxWidth().clickable(onClick = onClick)) {
         Row(Modifier.padding(start = 16.dp, top = 10.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
             Text("🕘", fontSize = 18.sp)
             Spacer(Modifier.width(12.dp))
@@ -407,7 +408,7 @@ private fun RecentSearchRow(s: TripSearch, onClick: () -> Unit, onRemove: () -> 
 
 @Composable
 private fun ProfileCard(vm: PlanTripViewModel, onEdit: () -> Unit) {
-    Card(Modifier.fillMaxWidth()) {
+    PackfareCard(Modifier.fillMaxWidth()) {
         Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text("Your traveller profile", style = MaterialTheme.typography.titleSmall)

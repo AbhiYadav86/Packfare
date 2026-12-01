@@ -470,6 +470,14 @@ object Destinations {
     fun find(name: String): Destination? {
         val q = name.trim().lowercase()
         if (q.isEmpty()) return null
+        return findExact(q) ?: run {
+            // "Bend, Oregon" / "Bend (Oregon)": fall back to the name before the qualifier.
+            val cut = q.indexOf(',').takeIf { it > 0 } ?: q.indexOf('(').takeIf { it > 0 }
+            cut?.let { findExact(q.substring(0, it).trim()) }
+        }
+    }
+
+    private fun findExact(q: String): Destination? {
         return index[q]
             ?: baseIdx[q]
             ?: genIndex[q]
@@ -482,6 +490,19 @@ object Destinations {
 
     /** Matches by name or country, best first: names that start with the text, hubs, hand-made places, then bigger towns. */
     fun search(query: String, limit: Int = 8): List<Destination> {
+        // "Bend, Oregon" or "Bend (Oregon)": search the name, then prefer the place whose country matches the rest.
+        val cut = query.indexOf(',').takeIf { it > 0 } ?: query.indexOf('(').takeIf { it > 0 }
+        if (cut == null) return searchPlain(query, limit)
+        val base = searchPlain(query.substring(0, cut), limit * 4)
+        val qual = query.substring(cut + 1).trim().trim(')', ' ').lowercase()
+        if (qual.isEmpty()) return base.take(limit)
+        val matching = base.filter {
+            it.country.lowercase().startsWith(qual) || it.iso.lowercase() == qual || it.region.lowercase().contains(qual)
+        }
+        return (matching.ifEmpty { base }).take(limit)
+    }
+
+    private fun searchPlain(query: String, limit: Int): List<Destination> {
         val q = query.trim().lowercase()
         if (q.isEmpty()) return emptyList()
         val hits = ArrayList<Destination>()

@@ -172,6 +172,8 @@ data class ActivityEntity(
     val note: String? = null,
     val done: Boolean = false,
     val createdAt: Long = System.currentTimeMillis(),
+    /** Start time as minutes after midnight, null = no time chosen. */
+    val startMin: Int? = null,
 )
 
 /** Offline copy of what Explore learned about a place from Wikivoyage. */

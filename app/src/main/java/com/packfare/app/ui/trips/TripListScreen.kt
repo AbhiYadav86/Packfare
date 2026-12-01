@@ -3,6 +3,7 @@
 package com.packfare.app.ui.trips
 
 import androidx.compose.foundation.background
+import com.packfare.app.ui.components.PackfareCard
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -160,7 +161,7 @@ fun BillFlow(
 
 @Composable
 fun ScanBillCard(onClick: () -> Unit) {
-    Card(onClick = onClick, modifier = Modifier.fillMaxWidth()) {
+    PackfareCard(onClick = onClick, modifier = Modifier.fillMaxWidth()) {
         Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(
                 Modifier.size(48.dp).background(MaterialTheme.colorScheme.tertiaryContainer, CircleShape),
@@ -250,7 +251,7 @@ internal fun NewEventDialog(onDismiss: () -> Unit, onCreate: (name: String, comp
 
 @Composable
 private fun TripCard(summary: TripSummary, onClick: () -> Unit) {
-    Card(
+    PackfareCard(
         onClick = onClick,
         modifier = Modifier.fillMaxWidth(),
     ) {

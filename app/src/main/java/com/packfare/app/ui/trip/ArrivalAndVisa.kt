@@ -3,6 +3,7 @@
 package com.packfare.app.ui.trip
 
 import androidx.compose.foundation.layout.Arrangement
+import com.packfare.app.ui.components.PackfareCard
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -80,12 +81,14 @@ fun ArrivalDayCard(
     firstSight: String?,
     onSetArrival: (Int?) -> Unit,
     modifier: Modifier = Modifier,
+    /** false = only the time picker and a one-line summary; the timed plan is drawn in the day-by-day timeline. */
+    showPlan: Boolean = true,
 ) {
     if (stop == null) return
     var editing by remember { mutableStateOf(false) }
     var text by remember { mutableStateOf("") }
     var pm by remember { mutableStateOf(true) }
-    Card(modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh)) {
+    PackfareCard(modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh)) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text("🛬 Your arrival day in ${stop.name}", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
             if (arrivalMinute == null || editing) {
@@ -127,7 +130,8 @@ fun ArrivalDayCard(
                     transferMin = transferMin, transferPaise = transferPaise,
                     outing = firstSight, flight = flight,
                 )
-                ArrivalPlanBody(stop, plan)
+                if (showPlan) ArrivalPlanBody(stop, plan)
+                else Text(plan.headline + " The timed plan is on Day 1 below.", style = MaterialTheme.typography.bodyMedium)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedButton(onClick = { editing = true }) { Text("Change time") }
                     TextButton(onClick = { onSetArrival(null) }) { Text("Clear") }
@@ -172,7 +176,7 @@ private fun ArrivalPlanBody(stop: Destination, plan: ArrivalPlan) {
 
 /** Entry rules for an Indian passport, one card per foreign country on the trip. */
 @Composable
-fun VisaCard(stop: Destination, modifier: Modifier = Modifier) {
+fun VisaCard(stop: Destination, modifier: Modifier = Modifier, startDate: java.time.LocalDate? = null) {
     val rule = Visa.forDestination(stop) ?: return
     val uri = LocalUriHandler.current
     val tone = when (rule.kind) {
@@ -180,11 +184,23 @@ fun VisaCard(stop: Destination, modifier: Modifier = Modifier) {
         VisaKind.E_VISA, VisaKind.ETA -> MaterialTheme.colorScheme.secondaryContainer
         VisaKind.REQUIRED -> MaterialTheme.colorScheme.tertiaryContainer
     }
-    Card(modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = tone)) {
+    PackfareCard(modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = tone)) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text("🛂 Visa for ${rule.country}", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
             Text(rule.kind.emoji + " " + rule.headline, style = MaterialTheme.typography.titleSmall)
             Text(rule.advice, style = MaterialTheme.typography.bodySmall)
+            rule.slowNote?.let { Text(it, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Medium) }
+            if (rule.leadDays > 0) {
+                val by = startDate?.minusDays(rule.leadDays.toLong())
+                val today = java.time.LocalDate.now()
+                Text(
+                    if (by != null) "⏰ Start by ${by.format(java.time.format.DateTimeFormatter.ofPattern("EEE d MMM"))} (about ${rule.leadDays / 7} weeks before you fly)" +
+                        if (by.isBefore(today)) ". That date has passed: apply today and check the fastest option." else ""
+                    else "⏰ Start about ${rule.leadDays / 7} weeks before you fly.",
+                    style = MaterialTheme.typography.bodySmall,
+                    fontWeight = FontWeight.Medium,
+                )
+            }
             Text(
                 "For Indian passport holders, as of ${Visa.asOf}. Rules change: always confirm on the official government site before you book.",
                 style = MaterialTheme.typography.labelSmall,

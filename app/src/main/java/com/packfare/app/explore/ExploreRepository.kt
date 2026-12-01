@@ -60,7 +60,15 @@ class ExploreRepository(
 
     suspend fun search(query: String): List<SearchHit> = client.search(query)
 
-    suspend fun place(title: String, forceRefresh: Boolean = false): PlaceInfo? {
+    /**
+     * A place page. Never fails for a place Packfare knows: if the guide can't be fetched or parsed
+     * (offline, rate-limited, an odd article), the page is built from Packfare's own table instead.
+     */
+    suspend fun place(title: String, forceRefresh: Boolean = false): PlaceInfo? =
+        runCatching { placeOnline(title, forceRefresh) }.getOrNull()
+            ?: Destinations.find(title)?.let { local -> runCatching { offlineInfo(local) }.getOrNull() }
+
+    private suspend fun placeOnline(title: String, forceRefresh: Boolean): PlaceInfo? {
         val cached = dao.cachedPlace(title)
         val fresh = cached != null && System.currentTimeMillis() - cached.fetchedAt < MAX_AGE_MS
         if (cached != null && fresh && !forceRefresh) return cached.toInfo(fromCache = true)
@@ -77,7 +85,7 @@ class ExploreRepository(
     /** Live-refined daily costs for a planner stop, using only what's already cached (no network). */
     suspend fun cachedCosts(destination: Destination): Pair<DailyCosts, Int>? {
         val cached = dao.cachedPlace(destination.wikivoyage) ?: dao.cachedPlace(destination.name) ?: return null
-        val stats = WikivoyageParser.parse(cached.wikitext)
+        val stats = runCatching { WikivoyageParser.parse(cached.wikitext) }.getOrNull() ?: return null
         if (stats.sampleCount == 0) return null
         return WikivoyageParser.refine(destination.baseline, stats) to stats.sampleCount
     }
@@ -148,12 +156,13 @@ class ExploreRepository(
         summary = summary,
         lat = lat,
         lon = lon,
-        stats = WikivoyageParser.parse(wikitext),
+        // A parser slip on one odd article must not blank the whole page.
+        stats = runCatching { WikivoyageParser.parse(wikitext) }.getOrElse { WikivoyageParser.parse("") },
         local = Destinations.find(title),
         fetchedAt = fetchedAt,
         fromCache = fromCache,
-        highlights = WikivoyageParser.highlights(wikitext),
-        guideActivities = WikivoyageParser.activities(wikitext),
+        highlights = runCatching { WikivoyageParser.highlights(wikitext) }.getOrDefault(emptyList()),
+        guideActivities = runCatching { WikivoyageParser.activities(wikitext) }.getOrDefault(emptyList()),
     )
 
     companion object {

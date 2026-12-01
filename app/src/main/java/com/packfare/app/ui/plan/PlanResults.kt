@@ -3,6 +3,7 @@
 package com.packfare.app.ui.plan
 
 import androidx.compose.foundation.background
+import com.packfare.app.ui.components.PackfareCard
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -227,7 +228,7 @@ private fun ItineraryTab(vm: PlanTripViewModel, onPickLeg: (LegEstimate) -> Unit
 private fun SuggestAgainCard(vm: PlanTripViewModel) {
     var open by rememberSaveable { mutableStateOf(false) }
     var showRegions by rememberSaveable { mutableStateOf(false) }
-    Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)) {
+    PackfareCard(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("✨ Suggest a different route", style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
@@ -286,7 +287,7 @@ private fun PlanMap(vm: PlanTripViewModel) {
         addAll(stopPins.map { it.lat to it.lon })
         if (vm.returnHome && homePin != null && stopPins.isNotEmpty()) add(homePin.lat to homePin.lon)
     }
-    Card(Modifier.fillMaxWidth(), shape = RoundedCornerShape(20.dp)) {
+    PackfareCard(Modifier.fillMaxWidth(), shape = RoundedCornerShape(20.dp)) {
         PackfareMap(
             pins = hubPins + listOfNotNull(homePin) + stopPins,
             route = line,
@@ -312,7 +313,7 @@ private fun StopsSection(vm: PlanTripViewModel, onPickLeg: (LegEstimate) -> Unit
         vm.stops.forEachIndexed { i, stop ->
             val incoming = legs.firstOrNull { it.to.name == stop.destination.name && it.kind != LegKind.RETURN }
             if (i > 0 || incoming?.kind == LegKind.OUTBOUND) LegLine(incoming, onPickLeg)
-            Card(Modifier.fillMaxWidth()) {
+            PackfareCard(Modifier.fillMaxWidth()) {
                 Row(Modifier.padding(start = 12.dp, end = 4.dp, top = 8.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                     Box(Modifier.size(28.dp).background(MaterialTheme.colorScheme.primary, CircleShape), contentAlignment = Alignment.Center) {
                         Text("${i + 1}", color = MaterialTheme.colorScheme.onPrimary, fontWeight = FontWeight.Bold)
@@ -385,7 +386,7 @@ private fun ItinerarySection(
     onLoadIdeas: () -> Unit,
 ) {
     if (days.isEmpty()) return
-    Card(Modifier.fillMaxWidth()) {
+    PackfareCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text("🗓️ Day by day", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
             days.forEach { d ->
@@ -487,7 +488,7 @@ private fun GettingThereTab(vm: PlanTripViewModel, s: BudgetSuggestion?, onPickL
 @Composable
 private fun LiveFlightsBar(vm: PlanTripViewModel, s: BudgetSuggestion) {
     if (s.legs.none { FlightPlanner.plans(it.from, it.to).isNotEmpty() }) return
-    Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)) {
+    PackfareCard(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)) {
         Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text("✈️ Live flight prices", style = MaterialTheme.typography.titleSmall)
@@ -507,7 +508,7 @@ private fun LiveFlightsBar(vm: PlanTripViewModel, s: BudgetSuggestion) {
 private fun LegCard(vm: PlanTripViewModel, leg: LegEstimate, date: LocalDate, onPickLeg: (LegEstimate) -> Unit) {
     val uri = LocalUriHandler.current
     val o = leg.option
-    Card(Modifier.fillMaxWidth(), shape = RoundedCornerShape(18.dp)) {
+    PackfareCard(Modifier.fillMaxWidth(), shape = RoundedCornerShape(18.dp)) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
                 when (leg.kind) { LegKind.OUTBOUND -> "Getting there"; LegKind.RETURN -> "Heading home"; LegKind.BETWEEN -> "Next stop" } +
@@ -607,7 +608,7 @@ private fun StaysTab(vm: PlanTripViewModel, s: BudgetSuggestion?) {
         checkIn = outDate
         val rooms = if (!vm.style.rooms) vm.people else if (sharing) (vm.people + 1) / 2 else vm.people
         val estimate = s?.stops?.getOrNull(i)
-        Card(Modifier.fillMaxWidth(), shape = RoundedCornerShape(18.dp)) {
+        PackfareCard(Modifier.fillMaxWidth(), shape = RoundedCornerShape(18.dp)) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(stop.destination.name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                 Text(
@@ -785,7 +786,7 @@ private fun BookTab(vm: PlanTripViewModel, s: BudgetSuggestion?) {
 
 @Composable
 private fun BookRow(title: String, detail: String, done: Boolean, onToggle: () -> Unit, links: @Composable () -> Unit) {
-    Card(
+    PackfareCard(
         Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(18.dp),
         colors = CardDefaults.cardColors(

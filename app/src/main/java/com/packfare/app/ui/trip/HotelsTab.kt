@@ -3,6 +3,7 @@
 package com.packfare.app.ui.trip
 
 import androidx.compose.foundation.background
+import com.packfare.app.ui.components.PackfareCard
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -99,7 +100,7 @@ fun HotelsTab(
             val unitLabel = if (style.rooms) "room" else "bed"
             val rooms = (people + 1) / 2
 
-            Card(Modifier.fillMaxWidth(), shape = RoundedCornerShape(18.dp)) {
+            PackfareCard(Modifier.fillMaxWidth(), shape = RoundedCornerShape(18.dp)) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(place.name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                     Text(
@@ -197,7 +198,7 @@ fun HotelsTab(
                 }
             }
         }
-        Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh)) {
+        PackfareCard(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh)) {
             Text(
                 "Links open the booking sites. Packfare may earn a commission on bookings made through them once its " +
                     "affiliate accounts are set up; it doesn't change your price.",

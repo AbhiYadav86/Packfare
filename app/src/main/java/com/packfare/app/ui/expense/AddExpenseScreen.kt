@@ -3,6 +3,7 @@
 package com.packfare.app.ui.expense
 
 import android.content.ActivityNotFoundException
+import com.packfare.app.ui.components.PackfareCard
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -267,7 +268,7 @@ private fun ReceiptSection(
     onGallery: () -> Unit,
     onOpenFull: () -> Unit,
 ) {
-    Card(Modifier.fillMaxWidth()) {
+    PackfareCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             val preview = vm.receiptPreview
             when {

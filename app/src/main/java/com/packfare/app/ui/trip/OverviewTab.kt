@@ -3,6 +3,7 @@
 package com.packfare.app.ui.trip
 
 import androidx.compose.foundation.background
+import com.packfare.app.ui.components.PackfareCard
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -14,6 +15,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -46,10 +48,10 @@ internal fun OverviewTab(
     onAddCash: () -> Unit,
     onDeleteCash: (Long) -> Unit,
     activities: List<com.packfare.app.data.ActivityEntity>,
-    onAddSuggestion: (title: String, dayEpoch: Long?, costPaise: Long, note: String?) -> Unit,
+    onAddSuggestion: (title: String, dayEpoch: Long?, costPaise: Long, note: String?, startMin: Int?) -> Unit,
     onSetActivityDone: (com.packfare.app.data.ActivityEntity, Boolean) -> Unit,
     onDeleteActivity: (com.packfare.app.data.ActivityEntity) -> Unit,
-    onAddActivity: () -> Unit,
+    onAddActivity: (Long?) -> Unit,
     onLogBill: () -> Unit,
     onSetArrival: (Int?) -> Unit,
 ) {
@@ -75,6 +77,13 @@ internal fun OverviewTab(
             )
         }
 
+        val visaStops = foreignStops(state.trip, state.legs)
+        if (visaStops.isNotEmpty()) {
+            items(visaStops.size) { i ->
+                VisaCard(visaStops[i], startDate = state.trip?.startEpochDay?.let { java.time.LocalDate.ofEpochDay(it) })
+            }
+        }
+
         item {
             val stop = firstStop(state.trip, state.legs)
             val style = com.packfare.app.domain.TravelStyle.fromName(state.trip?.style)
@@ -86,13 +95,19 @@ internal fun OverviewTab(
                 flight = state.legs.firstOrNull()?.leg?.mode == com.packfare.app.domain.TransportMode.FLIGHT.name,
                 firstSight = sight,
                 onSetArrival = onSetArrival,
+                showPlan = false,
             )
         }
 
         item {
-            TripPlanCard(
+            val stop = firstStop(state.trip, state.legs)
+            DayTimelineCard(
                 plan = state.plan,
                 activities = activities,
+                style = com.packfare.app.domain.TravelStyle.fromName(state.trip?.style),
+                stop = stop,
+                arrivalMinute = state.trip?.arrivalMinute,
+                flight = state.legs.firstOrNull()?.leg?.mode == com.packfare.app.domain.TransportMode.FLIGHT.name,
                 onAddSuggestion = onAddSuggestion,
                 onSetDone = onSetActivityDone,
                 onDelete = onDeleteActivity,
@@ -106,7 +121,7 @@ internal fun OverviewTab(
                 val heads = state.members.size.coerceAtLeast(1)
                 val planned = state.legs.sumOf { it.leg.farePaise } * heads
                 val spentTravel = state.spentByCategory.firstOrNull { it.first == com.packfare.app.domain.Category.TRAVEL }?.second ?: 0L
-                Card(Modifier.fillMaxWidth()) {
+                PackfareCard(Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Text("🚆 Getting around", style = MaterialTheme.typography.titleSmall)
                         Text(
@@ -130,7 +145,7 @@ internal fun OverviewTab(
                     CashAlert.NONE -> CardDefaults.cardColors()
                     else -> CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer)
                 }
-                Card(Modifier.fillMaxWidth(), colors = alertColor) {
+                PackfareCard(Modifier.fillMaxWidth(), colors = alertColor) {
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Column(Modifier.weight(1f)) {
@@ -179,7 +194,7 @@ internal fun OverviewTab(
 
         if (state.overnightSavingsPaise > 0) {
             item {
-                Card(Modifier.fillMaxWidth()) {
+                PackfareCard(Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(16.dp)) {
                         Text("🌙 Overnight journeys", style = MaterialTheme.typography.titleSmall)
                         Text(
@@ -195,7 +210,7 @@ internal fun OverviewTab(
         val permits = state.legs.mapNotNull { row -> row.permitNote?.let { row.leg.toName to it } }.distinctBy { it.first }
         if (permits.isNotEmpty()) {
             item {
-                Card(
+                PackfareCard(
                     Modifier.fillMaxWidth(),
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
                 ) {
@@ -213,7 +228,7 @@ internal fun OverviewTab(
 
         if (state.spentByCategory.isNotEmpty()) {
             item {
-                Card(Modifier.fillMaxWidth()) {
+                PackfareCard(Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(16.dp)) {
                         Text("Where it went", style = MaterialTheme.typography.titleSmall)
                         Spacer(Modifier.height(12.dp))

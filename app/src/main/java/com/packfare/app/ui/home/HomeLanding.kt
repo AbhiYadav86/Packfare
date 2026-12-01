@@ -1,6 +1,7 @@
 package com.packfare.app.ui.home
 
 import androidx.compose.foundation.layout.Arrangement
+import com.packfare.app.ui.components.PackfareCard
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -72,7 +73,7 @@ fun HomeLanding(
                 keyboardActions = KeyboardActions(onSearch = { onSearch(query) }),
             )
             if (draft != null) {
-                Card(
+                PackfareCard(
                     onClick = onContinue,
                     modifier = Modifier.fillMaxWidth(),
                     colors = CardDefaults.cardColors(
@@ -109,7 +110,7 @@ fun HomeLanding(
 
 @Composable
 private fun QuickTile(emoji: String, title: String, subtitle: String, onClick: () -> Unit, modifier: Modifier) {
-    Card(onClick = onClick, modifier = modifier) {
+    PackfareCard(onClick = onClick, modifier = modifier) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(emoji, fontSize = 26.sp)
             Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)

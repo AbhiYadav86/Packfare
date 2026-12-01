@@ -3,6 +3,7 @@
 package com.packfare.app.ui.fares
 
 import androidx.compose.foundation.background
+import com.packfare.app.ui.components.PackfareCard
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -342,7 +343,7 @@ private fun Results(r: FareResults) {
 @Composable
 private fun QuoteCard(q: FareQuote) {
     val uri = LocalUriHandler.current
-    Card(
+    PackfareCard(
         onClick = { q.url?.let { uri.openUri(it) } },
         modifier = Modifier.fillMaxWidth(),
         colors = if (q.live) CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer) else CardDefaults.cardColors(),

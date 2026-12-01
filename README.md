@@ -4,6 +4,23 @@ An offline-first Android app for backpackers in India (Indian and international)
 suggested budget, tracks daily spending and cash, maps the route with fare estimates, splits costs
 with travel buddies, scans receipts and keeps travel documents in an encrypted vault.
 
+## v0.30 – New look from the Packfare 1.0 mock-ups
+
+- **DM Sans** everywhere (bundled, SIL Open Font Licence), and the design-system colours and corner radii from "Packfare Trip Flow Redesign": paper background, white cards with a thin line, tinted containers for selected, booked and estimate states.
+- **New shared components:** `PackfareCard` (every card in the app now uses it), status chips (Booked, To book, Estimate), radio-style option cards, and the dark **Trip budget bar** that stays at the bottom of every trip tab (budget, spent, left).
+- **Route tab:** each way of travelling is an option card with a clear selected state. **Bookings:** each item shows a Booked or To book chip. **Bottom navigation** (Home, Discover, Trips, Wallet) restyled with the tinted selected pill.
+- Compass backdrop, map and weather strip are kept as they were.
+- The UI changes could not be compiled or viewed in the build environment; please check them on your phone and tell me what looks off.
+
+## v0.29 – One timed plan for every day, visa on Today, safer place pages
+
+- **Day-by-day timeline for every day** (the layout from the Packfare 1.0 mock-up): breakfast, sights, lunch and dinner with times, the journey on travel days, and the arrival plan on day 1. A late landing carries its slow morning into day 2. The separate arrival list is gone, so day 1 is no longer shown twice; only the arrival-time picker remains above the plan.
+- **Add activities and meetings** with an optional time on any day; they slot into the timeline at that time (or "Any time"). Needs a small database change (version 6, adds a start time to activities); existing trips keep their data.
+- **Visa card on the Today tab** for each foreign country on the trip, with a "start by" date counted back from your departure and a warning for countries whose appointments book out for months (US, Canada, UK, Australia, New Zealand).
+- **Search by "City, State"**: "Bend, Oregon" or "Atlantic City, New Jersey" now finds the town. The place page no longer shows "Couldn't load" for a place Packfare knows: if the guide can't be fetched or parsed it falls back to Packfare's own data.
+- **Airports:** about 6,100 towns that pointed at a far-away airport now use the nearby regional one (Bend: Redmond, 25 km, not Portland, 198 km).
+- The map, weather strip and compass background are unchanged.
+
 ## v0.28 – Pack 4: about 140,000 places, tourism ranking, trek plans
 
 - **39,762 more towns** (pack 4), taking the total to 139,680 places. Source: GeoNames via the `all-the-cities` package (CC BY 4.0, credited on each place page). This is every populated place the free data has at the sizes we use, so the 50,000 target was not reachable without a new source; the next jump needs a different dataset.

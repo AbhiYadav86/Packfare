@@ -3,6 +3,7 @@
 package com.packfare.app.ui.explore
 
 import androidx.compose.foundation.clickable
+import com.packfare.app.ui.components.PackfareCard
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -179,7 +180,7 @@ fun ExploreScreen(
 
                 vm.draft?.let { d ->
                     item {
-                        Card(
+                        PackfareCard(
                             Modifier.fillMaxWidth().padding(top = 8.dp).clickable { onResume(-2) },
                             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
                         ) {
@@ -207,7 +208,7 @@ fun ExploreScreen(
                 item {
                     val home = vm.home
                     if (home == null) {
-                        Card(Modifier.fillMaxWidth()) {
+                        PackfareCard(Modifier.fillMaxWidth()) {
                             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                 Text("Where do your trips start? We'll suggest routes with fares there and back included.")
                                 Button(onClick = { picking = true }) { Text("🏠 Set your home city") }
@@ -395,7 +396,7 @@ private fun ThemeAndLengthPicker(vm: ExploreViewModel) {
 @Composable
 private fun SuggestedTripCard(t: SuggestedTrip, onPlan: () -> Unit) {
     val b = t.budget
-    Card(Modifier.fillMaxWidth().clickable(onClick = onPlan), shape = RoundedCornerShape(20.dp)) {
+    PackfareCard(Modifier.fillMaxWidth().clickable(onClick = onPlan), shape = RoundedCornerShape(20.dp)) {
         Column {
             Box(Modifier.fillMaxWidth().background(HeroGradient).padding(horizontal = 16.dp, vertical = 12.dp)) {
                 Column {

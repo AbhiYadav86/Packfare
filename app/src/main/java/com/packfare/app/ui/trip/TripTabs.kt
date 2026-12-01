@@ -3,6 +3,7 @@
 package com.packfare.app.ui.trip
 
 import androidx.compose.foundation.background
+import com.packfare.app.ui.components.PackfareCard
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -171,7 +172,7 @@ internal fun ExpensesTab(
 @Composable
 private fun ExpenseItem(row: ExpenseRow, onClick: () -> Unit, onDeleteSettlement: () -> Unit) {
     val e = row.expense
-    Card(
+    PackfareCard(
         onClick = onClick,
         colors = if (e.isSettlement) {
             CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)
@@ -262,7 +263,7 @@ internal fun BalancesTab(state: TripDetailState, onMarkSettled: (SettlementRow) 
         }
 
         items(state.settlements, key = { "${it.from.id}-${it.to.id}" }) { s ->
-            Card(Modifier.fillMaxWidth()) {
+            PackfareCard(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(16.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Avatar(s.from.name, s.from.id, size = 32.dp)

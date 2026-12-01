@@ -76,6 +76,7 @@ fun TripDetailScreen(
     val activities by vm.activities.collectAsStateWithLifecycle()
     val docs by vm.documents.collectAsStateWithLifecycle()
     var addingActivity by remember { mutableStateOf(false) }
+    var addingDay by remember { mutableStateOf<Long?>(null) }
     val context = LocalContext.current
     val snackbar = remember { SnackbarHostState() }
     androidx.compose.runtime.LaunchedEffect(vm.message) {
@@ -133,6 +134,18 @@ fun TripDetailScreen(
             )
         },
         bottomBar = {
+          Column {
+            state.trip?.takeIf { it.budgetPaise > 0 && state.loaded }?.let { t ->
+                androidx.compose.foundation.layout.Box(Modifier.padding(horizontal = 12.dp, vertical = 6.dp)) {
+                    com.packfare.app.ui.components.TripTotalBar(
+                        label = "Trip budget",
+                        value = com.packfare.app.domain.Money.format(t.budgetPaise),
+                        secondary = "Spent ${com.packfare.app.domain.Money.format(state.spentPaise)} · " +
+                            if (t.budgetPaise >= state.spentPaise) "left ${com.packfare.app.domain.Money.format(t.budgetPaise - state.spentPaise)}"
+                            else "over by ${com.packfare.app.domain.Money.format(state.spentPaise - t.budgetPaise)}",
+                    )
+                }
+            }
             if ((currentTab == TripTab.TODAY || currentTab == TripTab.EXPENSES) && state.members.isNotEmpty()) {
                 androidx.compose.material3.Surface(tonalElevation = 3.dp) {
                     Row(
@@ -146,7 +159,7 @@ fun TripDetailScreen(
                             Spacer(Modifier.width(4.dp))
                             Text("Bill", maxLines = 1)
                         }
-                        androidx.compose.material3.FilledTonalButton(onClick = { addingActivity = true }, modifier = Modifier.weight(1f), shape = shape, contentPadding = pad) {
+                        androidx.compose.material3.FilledTonalButton(onClick = { addingDay = null; addingActivity = true }, modifier = Modifier.weight(1f), shape = shape, contentPadding = pad) {
                             Icon(Icons.Filled.Add, contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(Modifier.width(4.dp))
                             Text("Activity", maxLines = 1)
@@ -159,6 +172,7 @@ fun TripDetailScreen(
                     }
                 }
             }
+          }
         },
         floatingActionButton = {
             when (currentTab) {
@@ -191,10 +205,10 @@ fun TripDetailScreen(
                     onAddCash = { addingCash = true },
                     onDeleteCash = vm::deleteCash,
                     activities = activities,
-                    onAddSuggestion = { title, day, cost, note -> vm.addActivity(title, day, cost, note) },
+                    onAddSuggestion = { title, day, cost, note, startMin -> vm.addActivity(title, day, cost, note, startMin) },
                     onSetActivityDone = vm::setActivityDone,
                     onDeleteActivity = vm::deleteActivity,
-                    onAddActivity = { addingActivity = true },
+                    onAddActivity = { day -> addingDay = day; addingActivity = true },
                     onLogBill = { onAddExpense(false) },
                     onSetArrival = vm::setArrivalMinute,
                 )
@@ -266,8 +280,9 @@ fun TripDetailScreen(
         AddActivityDialog(
             plan = state.plan,
             onDismiss = { addingActivity = false },
-            onAdd = { title, day, cost ->
-                vm.addActivity(title, day, cost)
+            initialDayEpoch = addingDay,
+            onAdd = { title, day, cost, startMin ->
+                vm.addActivity(title, day, cost, null, startMin)
                 addingActivity = false
             },
         )

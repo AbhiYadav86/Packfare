@@ -13,6 +13,21 @@ data class VisaRule(val iso: String, val country: String, val kind: VisaKind, va
     val headline: String
         get() = if (kind == VisaKind.FREE && days != null) "Visa-free for up to $days days" else kind.label
 
+    /** How many days before departure to start the application. */
+    val leadDays: Int
+        get() = when (kind) {
+            VisaKind.FREE, VisaKind.ON_ARRIVAL -> 0
+            VisaKind.ETA -> 5
+            VisaKind.E_VISA -> 21
+            VisaKind.REQUIRED -> if (iso in SLOW_EMBASSIES) 120 else 60
+        }
+
+    /** Extra line for countries whose interview slots are known to book out for months. */
+    val slowNote: String?
+        get() = if (kind == VisaKind.REQUIRED && iso in SLOW_EMBASSIES) {
+            "Interview appointments here can be booked out for months. Book the earliest slot you can, and keep flights and stays refundable until the visa is stamped."
+        } else null
+
     val advice: String
         get() = when (kind) {
             VisaKind.FREE -> "No visa needed for a short tourist stay. Carry a passport valid 6 months beyond your trip and an onward ticket."
@@ -22,6 +37,8 @@ data class VisaRule(val iso: String, val country: String, val kind: VisaKind, va
             VisaKind.REQUIRED -> "Apply at the embassy, consulate or its visa centre before you travel. Allow several weeks and keep your bookings flexible."
         }
 }
+
+private val SLOW_EMBASSIES = setOf("US", "CA", "GB", "AU", "NZ")
 
 /** Visa rules from the open passport-index-data set; a planning aid, not legal advice. */
 object Visa {

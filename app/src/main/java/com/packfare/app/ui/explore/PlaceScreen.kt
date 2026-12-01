@@ -3,6 +3,7 @@
 package com.packfare.app.ui.explore
 
 import androidx.compose.foundation.BorderStroke
+import com.packfare.app.ui.components.PackfareCard
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -166,7 +167,7 @@ private fun PlaceContent(
                     .filter { it.first.name != place.local?.name }
                     .map { (d, _) -> MapPin(d.wikivoyage, d.lat, d.lon, PinColors.faded, label = d.name, radius = 4f) }
             }
-            Card(Modifier.fillMaxWidth()) {
+            PackfareCard(Modifier.fillMaxWidth()) {
                 PackfareMap(
                     pins = around + here,
                     focus = listOf(place.lat to place.lon) + around.take(2).map { it.lat to it.lon },
@@ -182,7 +183,7 @@ private fun PlaceContent(
 
         place.local?.let { local ->
             if (local.fewAtms || local.permitNote != null) {
-                Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer)) {
+                PackfareCard(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer)) {
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         Text("Before you go", style = MaterialTheme.typography.titleSmall)
                         if (local.fewAtms) Text("💵 ATMs are scarce or unreliable here. Carry enough cash for your whole stay.")
@@ -194,7 +195,7 @@ private fun PlaceContent(
 
         place.local?.let { local ->
             TrekStages.of(local.name)?.let { plan ->
-                Card(Modifier.fillMaxWidth()) {
+                PackfareCard(Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         Text("Day by day (typical)", style = MaterialTheme.typography.titleSmall)
                         plan.stages.forEachIndexed { i, st ->
@@ -211,7 +212,7 @@ private fun PlaceContent(
         val cheapSleeps = stats.sleep.sortedBy { it.pricePaise }.take(5)
         val cheapEats = stats.eat.sortedBy { it.pricePaise }.take(5)
         if (cheapSleeps.isNotEmpty() || cheapEats.isNotEmpty()) {
-            Card(Modifier.fillMaxWidth()) {
+            PackfareCard(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     if (cheapSleeps.isNotEmpty()) {
                         Text("Cheapest places to sleep", style = MaterialTheme.typography.titleSmall)
@@ -280,7 +281,7 @@ private fun PriceLine(label: String, paise: Long) {
 private fun TripCostCard(vm: PlaceViewModel, onFindFares: (String) -> Unit) {
     val requestLocation = rememberLocationRequest(vm::nearMe)
     val plan = vm.tripBudget
-    Card(Modifier.fillMaxWidth()) {
+    PackfareCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text("Your trip here, all in", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
             StyleSelector(vm)
@@ -441,7 +442,7 @@ private fun PriceBasisNote(stats: com.packfare.app.explore.PriceStats) {
 private fun ActivitiesCard(place: PlaceInfo) {
     val ideas = place.activities
     if (ideas.isEmpty()) return
-    Card(Modifier.fillMaxWidth()) {
+    PackfareCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text("🎟️ Things to do & what they cost", style = MaterialTheme.typography.titleSmall)
             ideas.forEach { a ->
@@ -481,7 +482,7 @@ private fun FlightsCard(vm: PlaceViewModel) {
     val plans = vm.flightPlans
     val uri = LocalUriHandler.current
     val loaded = vm.flights?.takeIf { vm.flightsFrom == origin.name }
-    Card(Modifier.fillMaxWidth()) {
+    PackfareCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text("✈️ Flights from ${origin.name}", style = MaterialTheme.typography.titleSmall)
             if (plans.isEmpty()) {

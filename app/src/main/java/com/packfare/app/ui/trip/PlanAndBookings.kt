@@ -3,6 +3,7 @@
 package com.packfare.app.ui.trip
 
 import androidx.activity.compose.rememberLauncherForActivityResult
+import com.packfare.app.ui.components.PackfareCard
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -70,7 +71,7 @@ private val dayFormat: DateTimeFormatter = DateTimeFormatter.ofPattern("EEE d MM
 /** What's left once bookings are counted. Shown on Today and at the top of Bookings. */
 @Composable
 fun BudgetAfterBookingsCard(budget: BudgetAfterBookings, modifier: Modifier = Modifier) {
-    Card(modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)) {
+    PackfareCard(modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text("💰 Budget after bookings", style = MaterialTheme.typography.titleSmall)
             Row {
@@ -121,7 +122,7 @@ fun TripPlanCard(
     detail?.let { d ->
         ActivityDetailDialog(d, onDismiss = { detail = null })
     }
-    Card(modifier.fillMaxWidth()) {
+    PackfareCard(modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("🗓️ Your plan", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
@@ -273,19 +274,27 @@ fun ActivityDetailDialog(d: ActivityDetail, onDismiss: () -> Unit) {
 }
 
 @Composable
-fun AddActivityDialog(plan: List<ItineraryDay>, onDismiss: () -> Unit, onAdd: (title: String, dayEpoch: Long?, costPaise: Long) -> Unit) {
+fun AddActivityDialog(
+    plan: List<ItineraryDay>,
+    onDismiss: () -> Unit,
+    initialDayEpoch: Long? = null,
+    onAdd: (title: String, dayEpoch: Long?, costPaise: Long, startMin: Int?) -> Unit,
+) {
     var title by remember { mutableStateOf("") }
     var cost by remember { mutableStateOf("") }
-    var day by remember { mutableStateOf<Long?>(plan.firstOrNull()?.date?.toEpochDay()) }
+    var timeText by remember { mutableStateOf("") }
+    var pm by remember { mutableStateOf(false) }
+    var day by remember { mutableStateOf<Long?>(initialDayEpoch ?: plan.firstOrNull()?.date?.toEpochDay()) }
+    val startMin = if (timeText.isBlank()) null else com.packfare.app.domain.ArrivalPlanner.parse(timeText, pm)
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Add an activity") },
+        title = { Text("Add an activity or meeting") },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.verticalScroll(rememberScrollState())) {
                 OutlinedTextField(
                     value = title, onValueChange = { title = it }, singleLine = true,
                     label = { Text("What are you doing?") },
-                    placeholder = { Text("Visit the local museum") },
+                    placeholder = { Text("Visit the local museum, or meet Sam") },
                     keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
                     modifier = Modifier.fillMaxWidth(),
                 )
@@ -295,6 +304,17 @@ fun AddActivityDialog(plan: List<ItineraryDay>, onDismiss: () -> Unit, onAdd: (t
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                     modifier = Modifier.fillMaxWidth(),
                 )
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedTextField(
+                        value = timeText, onValueChange = { timeText = it.take(5) }, singleLine = true,
+                        label = { Text("Time (optional), e.g. 4:30") },
+                        isError = timeText.isNotBlank() && startMin == null,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                        modifier = Modifier.weight(1f),
+                    )
+                    FilterChip(selected = !pm, onClick = { pm = false }, label = { Text("am") })
+                    FilterChip(selected = pm, onClick = { pm = true }, label = { Text("pm") })
+                }
                 val dated = plan.filter { it.date != null }
                 if (dated.isNotEmpty()) {
                     Text("Which day?", style = MaterialTheme.typography.labelLarge)
@@ -309,7 +329,10 @@ fun AddActivityDialog(plan: List<ItineraryDay>, onDismiss: () -> Unit, onAdd: (t
             }
         },
         confirmButton = {
-            TextButton(enabled = title.isNotBlank(), onClick = { onAdd(title, day, Money.parse(cost) ?: 0L) }) { Text("Add") }
+            TextButton(
+                enabled = title.isNotBlank() && (timeText.isBlank() || startMin != null),
+                onClick = { onAdd(title, day, Money.parse(cost) ?: 0L, startMin) },
+            ) { Text("Add") }
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
     )
@@ -415,18 +438,24 @@ fun BookingsTab(
             )
         }
         items.forEach { b ->
-            Card(
+            PackfareCard(
                 Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(18.dp),
                 colors = CardDefaults.cardColors(
-                    containerColor = if (b.done) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainerHighest,
+                    containerColor = if (b.done) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainerLowest,
                 ),
             ) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(b.label, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(b.label, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                        com.packfare.app.ui.components.StatusChip(
+                            if (b.done) "Booked" else "To book",
+                            if (b.done) com.packfare.app.ui.components.ChipKind.BOOKED else com.packfare.app.ui.components.ChipKind.TO_BOOK,
+                        )
+                    }
                     if (b.done) {
                         Text(
-                            "Booked ✓" + (b.actualPaise?.let { " · paid ${Money.format(it)}" } ?: " · price not entered"),
+                            b.actualPaise?.let { "Paid ${Money.format(it)}" } ?: "Price not entered",
                             color = MaterialTheme.colorScheme.primary,
                             fontWeight = FontWeight.Medium,
                         )
@@ -460,7 +489,7 @@ fun BookingsTab(
             Text("Nothing added yet. PDFs and photos are stored encrypted on your phone and work offline.", style = MaterialTheme.typography.bodySmall)
         }
         docs.forEach { d ->
-            Card(Modifier.fillMaxWidth().clickable { onOpenDoc(d.id) }) {
+            PackfareCard(Modifier.fillMaxWidth().clickable { onOpenDoc(d.id) }) {
                 Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(DocKind.fromName(d.kind).emoji)
                     Spacer(Modifier.width(10.dp))
